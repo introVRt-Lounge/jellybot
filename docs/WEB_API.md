@@ -44,6 +44,10 @@ Non-members get redirected to `/app?error=not_a_member`.
 
 Use the headed Playwright handoff (operator logs into Discord once; agent reuses the persistent profile). Scripts: `scripts/playwright/discord-once-login.mjs` and `discord-hit-authorize.mjs`. Full runbook: `docs/DISCORD_SMOKE_TESTING.md` and skill `discord-user-token-smoke-testing`. Do not inject Discord user tokens into the browser to "skip" consent.
 
+Sessions are in-memory on the bot process: a Watchtower recreate clears cookies' server side. Re-run the OAuth handoff (or Sign in again) after prod recreates.
+
+Try-it Pages assets use short/no-cache headers in `web/_headers` so module deploys are not stuck behind Cloudflare's default multi-hour `app.js` cache.
+
 ## Traefik
 
 Point `jellybot-api.introvrtlounge.com` at the jellybot container port `8080` (same as `/healthz`). Keep `/hooks/*` docker-DNS-only; marketing stays on Pages.
