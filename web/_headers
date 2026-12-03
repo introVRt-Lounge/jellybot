@@ -1,19 +1,26 @@
 /*
   X-Content-Type-Options: nosniff
 
-# HTML + extensionless app shell: never sticky-cache (Rocket Loader / module deploys).
+# HTML / extensionless shells: never sticky-cache.
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
 
 /app
   Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
 
 /
   Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
 
-# JS/CSS: short TTL so try-it picks up module fixes without a 4h CF hang.
-/*.js
+# Explicit asset paths (proxied custom domains often ignore splat JS rules).
+/app.js
+  ! Cache-Control
   Cache-Control: public, max-age=60, must-revalidate
+  CDN-Cache-Control: max-age=60
 
-/*.css
+/styles.css
+  ! Cache-Control
   Cache-Control: public, max-age=60, must-revalidate
+  CDN-Cache-Control: max-age=60
