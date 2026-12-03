@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
+import { loadPlaywright } from "./load-playwright.mjs";
 
-const require = createRequire("/home/heavygee/.local/share/playwright-estate/package.json");
-const { chromium } = require("playwright");
+const { chromium } = loadPlaywright();
 
 const STATE_DIR = path.join(os.homedir(), ".local/state/jellybot");
 const PROFILE_DIR = path.join(STATE_DIR, "chromium-profile");

@@ -57,12 +57,13 @@ For **browser Discord OAuth** (guild-gated try-it on Cloudflare Pages + `jellybo
 
 ```bash
 # Real DISPLAY required. Operator logs into Discord in the Chromium window.
+# Optional: export PLAYWRIGHT_ESTATE_PKG=~/.local/share/playwright-estate/package.json
 node scripts/playwright/discord-once-login.mjs
 # If Authorize sticks:
 node scripts/playwright/discord-hit-authorize.mjs
 ```
 
-State lives under `~/.local/state/jellybot/` (`chromium-profile/`, `discord-playwright-storage.json`, `discord-login-status.json`). Pass when status phase is `done` and `/api/v1/auth/me` returns 200. See `docs/WEB_API.md` for API + Traefik prerequisites.
+Playwright resolution: `scripts/playwright/load-playwright.mjs` (`PLAYWRIGHT_ESTATE_PKG` → estate share → local `node_modules`). State lives under `~/.local/state/jellybot/` (`chromium-profile/`, `discord-playwright-storage.json`, `discord-login-status.json`). Pass when status phase is `done` and `/api/v1/auth/me` returns 200. See `docs/WEB_API.md` for API + Traefik prerequisites.
 
 ## When agents should run this
 
