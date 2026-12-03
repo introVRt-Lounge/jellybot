@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Install Jellybot</title>
+    <title>Install · Jellybot</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" href="./assets/jellybot_icon.png" />
@@ -27,10 +27,10 @@
     </header>
 
     <main class="section stack">
-      <h1>Self-host install</h1>
-      <p class="muted">
-        Jellybot runs on your infra against your Jellyfin. No multi-tenant SaaS — you keep the library and the Discord
-        bot token.
+      <p class="hero-kicker">Self-host</p>
+      <h1>Install Jellybot</h1>
+      <p class="section-lead">
+        Runs on your infra against your Jellyfin. You keep the library and the Discord bot token.
       </p>
 
       <article class="panel stack">
@@ -45,10 +45,10 @@
 
       <article class="panel stack">
         <h2>2. Compose</h2>
-        <p>Use the prod compose example from the repo:</p>
+        <p class="muted">Use the prod compose example from the repo:</p>
         <pre>deploy/prod/docker-compose.yml
 deploy/prod/docker-compose.host.example.yml</pre>
-        <p>
+        <p class="muted">
           Image: <code>ghcr.io/introvrt-lounge/jellybot:latest</code>. Bind-mount data for the subtitle index
           (<code>JELLYBOT_DATA_HOST_DIR</code>).
         </p>
@@ -56,7 +56,7 @@ deploy/prod/docker-compose.host.example.yml</pre>
 
       <article class="panel stack">
         <h2>3. Env checklist</h2>
-        <p>Copy <code>.env.example</code> — never commit real secrets. Minimum:</p>
+        <p class="muted">Copy <code>.env.example</code> - never commit real secrets. Minimum:</p>
         <pre>DISCORD_TOKEN
 DISCORD_CLIENT_ID
 DISCORD_GUILD_ID(S)
@@ -65,7 +65,10 @@ JELLYFIN_USERNAME
 JELLYFIN_PASSWORD
 JELLYFIN_MOVIES_LIBRARY_ID
 JELLYFIN_TV_LIBRARY_ID</pre>
-        <p>Portal setup details: <a href="https://github.com/introVRt-Lounge/jellybot/blob/main/DISCORD_SETUP.md">DISCORD_SETUP.md</a></p>
+        <p class="muted">
+          Portal setup details:
+          <a href="https://github.com/introVRt-Lounge/jellybot/blob/main/DISCORD_SETUP.md">DISCORD_SETUP.md</a>
+        </p>
       </article>
 
       <article class="panel stack">
@@ -78,10 +81,17 @@ JELLYFIN_TV_LIBRARY_ID</pre>
         </ol>
       </article>
 
-      <p>
-        Deep docs:
-        <a href="https://introvrt-lounge.github.io/jellybot/">MkDocs</a>
-      </p>
+      <div class="members-banner">
+        <div>
+          <strong>Deep docs</strong>
+          <p class="muted" style="margin: 0.35rem 0 0">MkDocs site for ops and command reference.</p>
+        </div>
+        <a class="button secondary" href="https://introvrt-lounge.github.io/jellybot/">Open docs</a>
+      </div>
     </main>
+
+    <footer class="site-footer">
+      <div class="section-inner">Jellybot · self-host install</div>
+    </footer>
   </body>
 </html>

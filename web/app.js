@@ -106,7 +106,7 @@ async function renderPreview(row) {
     return;
   }
   const payload = await response.json();
-  previewMeta.textContent = `${payload.label} — ${payload.quoteText}`;
+  previewMeta.textContent = `${payload.label} - ${payload.quoteText}`;
   previewVideo.src = `${API_ORIGIN}${payload.downloadPath}`;
 }
 

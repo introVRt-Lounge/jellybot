@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jellybot — clip your Jellyfin library in Discord</title>
+    <title>Jellybot · clip your Jellyfin library in Discord</title>
     <meta
       name="description"
       content="Jellybot searches your Jellyfin subtitles and posts movie/TV clips to Discord. Self-host with Docker, or try it if you are in introVRt Lounge."
@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" href="./assets/jellybot_icon.png" />
@@ -31,45 +31,64 @@
       </nav>
     </header>
 
-    <main>
-      <section class="hero">
-        <div class="hero-copy">
-          <h1>Find the line. Ship the clip.</h1>
-          <p>
-            Jellybot is a Discord bot for Jellyfin libraries. Search subtitles with
-            <code>/quote</code>, trim with <code>/clip</code>, preview privately, then post.
-          </p>
-          <div class="cta-row">
-            <a class="button" href="./install.html">Self-host install</a>
-            <a class="button secondary" href="./app">Member try-it</a>
-          </div>
+    <section class="hero" aria-label="Welcome">
+      <div class="hero-screen" aria-hidden="true">
+        <img src="./assets/jellybot_banner_680x240.png" alt="" />
+      </div>
+      <div class="hero-stage">
+        <p class="hero-kicker">Jellyfin · Discord · introVRt Lounge</p>
+        <h1>Jellybot</h1>
+        <p class="hero-lead">
+          Find the line. Ship the clip. Subtitle search and ffmpeg trim for your own library - built for movie night.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="./install.html">Self-host install</a>
+          <a class="button secondary" href="./app">Member try-it</a>
         </div>
-        <figure class="hero-art">
-          <img src="./assets/jellybot_banner_680x240.png" alt="Jellybot banner" />
-        </figure>
-      </section>
+      </div>
+    </section>
 
-      <section class="section">
-        <h2>Built for movie night energy</h2>
-        <p class="muted">Same pipeline Discord already uses — ffmpeg off Jellyfin, guild-friendly uploads.</p>
-        <ul class="feature-list">
-          <li><strong>/quote</strong><br />Subtitle FTS search with autocomplete that survives cold opens.</li>
-          <li><strong>/clip</strong><br />Timestamp + duration, private preview, then post.</li>
-          <li><strong>Docker / GHCR</strong><br />Watchtower-friendly image for your own stack.</li>
-          <li><strong>Member web try-it</strong><br />Discord sign-in, lounge guild only, rate-limited previews.</li>
-        </ul>
-      </section>
-    </main>
+    <section class="section" id="night">
+      <div class="section-inner">
+        <h2>How a clip night feels</h2>
+        <p class="section-lead">
+          Same pipeline Discord already uses - search the line, preview privately, post when it lands. Lounge members can try the web surface; everyone else self-hosts.
+        </p>
+        <div class="night-grid">
+          <article class="night-card">
+            <h3>/quote</h3>
+            <p>Subtitle FTS with autocomplete that survives cold opens. Pick the match, not the filename.</p>
+          </article>
+          <article class="night-card">
+            <h3>/clip</h3>
+            <p>Timestamp plus duration, private preview, then post. Watermarked like Discord clips.</p>
+          </article>
+          <article class="night-card">
+            <h3>Docker / GHCR</h3>
+            <p>Watchtower-friendly image. Your Jellyfin, your bot token, your guild.</p>
+          </article>
+        </div>
+        <div class="members-banner">
+          <div>
+            <strong>Members door</strong>
+            <p class="muted" style="margin: 0.35rem 0 0">
+              Discord sign-in, lounge guild only, rate-limited web previews.
+            </p>
+          </div>
+          <a class="button" href="./app">Open try-it</a>
+        </div>
+      </div>
+    </section>
 
     <footer class="site-footer">
-      <p>
+      <div class="section-inner">
         Container:
         <a href="https://github.com/introVRt-Lounge/jellybot/pkgs/container/jellybot"
           >ghcr.io/introvrt-lounge/jellybot</a
         >
         ·
         <a href="./dmca.html">Copyright / DMCA</a>
-      </p>
+      </div>
     </footer>
   </body>
 </html>

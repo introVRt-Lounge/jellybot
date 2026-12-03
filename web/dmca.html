@@ -3,17 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jellybot copyright / DMCA</title>
+    <title>Copyright / DMCA · Jellybot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="icon" href="./assets/jellybot_icon.png" />
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="./">Jellybot</a>
+      <a class="brand" href="./">
+        <img src="./assets/jellybot_icon.png" alt="" width="42" height="42" />
+        Jellybot
+      </a>
+      <nav class="nav">
+        <a href="./install.html">Install</a>
+        <a href="./app">Try it</a>
+      </nav>
     </header>
     <main class="section stack">
+      <p class="hero-kicker">Legal</p>
       <h1>Copyright / DMCA</h1>
-      <p class="muted">
+      <p class="section-lead">
         Self-hosted Jellybot instances use the operator's own Jellyfin library. This form reaches the introVRt Lounge
         operators for the public demo surface.
       </p>
@@ -26,6 +40,9 @@
         <p id="dmca-status" class="muted" hidden></p>
       </form>
     </main>
+    <footer class="site-footer">
+      <div class="section-inner">Jellybot · copyright contact</div>
+    </footer>
     <script type="module">
       const API = window.JELLYBOT_API_ORIGIN || "https://jellybot-api.introvrtlounge.com";
       const form = document.getElementById("dmca-form");

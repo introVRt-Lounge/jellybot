@@ -51,7 +51,19 @@ Authoritative check (implemented in `scripts/discord_smoke_support.py`):
 
 Override query: `JELLYBOT_SMOKE_QUOTE_QUERY=looking`.
 
-docs/DISCORD_SMOKE_TESTING.md
+## Playwright OAuth handoff (try-it web)
+
+For **browser Discord OAuth** (guild-gated try-it on Cloudflare Pages + `jellybot-api`), do **not** inject a user token into Playwright. Use the headed once-login scripts instead (skill: `discord-user-token-smoke-testing` → "Headed Playwright Discord OAuth handoff").
+
+```bash
+# Real DISPLAY required. Operator logs into Discord in the Chromium window.
+# Optional: export PLAYWRIGHT_ESTATE_PKG=~/.local/share/playwright-estate/package.json
+node scripts/playwright/discord-once-login.mjs
+# If Authorize sticks:
+node scripts/playwright/discord-hit-authorize.mjs
+```
+
+Playwright resolution: `scripts/playwright/load-playwright.mjs` (`PLAYWRIGHT_ESTATE_PKG` → estate share → local `node_modules`). State lives under `~/.local/state/jellybot/` (`chromium-profile/`, `discord-playwright-storage.json`, `discord-login-status.json`). Pass when status phase is `done` and `/api/v1/auth/me` returns 200. See `docs/WEB_API.md` for API + Traefik prerequisites.
 
 ## When agents should run this
 
@@ -61,8 +73,10 @@ After changing quote autocomplete, Discord gateway, or deploy verification:
 2. `bun run smoke:discord:quote` when prod bot is up and credentials exist
 3. Treat failure + green CI as gateway/token/duplicate-bot ops issue until logs prove otherwise
 
+After changing OAuth, Traefik labels, cookie domain, or try-it Pages: run the Playwright OAuth handoff above (operator available for the Discord login window).
+
 ## Policy
 
 - User-token automation violates Discord ToS — dedicated test account only.
-- Never commit tokens.
+- Never commit tokens or Playwright `storageState` / Chromium profiles.
 - Do not run `bun run start` from dev with the **production** bot token (duplicate gateway risk). See issue #60.
