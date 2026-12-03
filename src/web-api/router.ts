@@ -303,7 +303,10 @@ export function createWebApiRouter(deps: WebApiDeps) {
         if (summary.length < 10 || contact.length < 3) {
           return cors(jsonError(400, "Provide contact and a short summary"), request, deps.config);
         }
-        await notifyDmca(deps.config, { summary, contact, ip });
+        const notified = await notifyDmca(deps.config, { summary, contact, ip });
+        if (!notified.ok) {
+          return cors(jsonError(502, notified.message), request, deps.config);
+        }
         return cors(Response.json({ ok: true }), request, deps.config);
       }
 
@@ -404,10 +407,13 @@ async function handleCallback(
 
 function isAllowedReturnTo(value: string, config: WebApiRouterConfig): boolean {
   try {
-    const resolved = value.startsWith("/")
-      ? new URL(value, config.webApiSiteOrigin)
-      : new URL(value);
-    return resolved.origin === config.webApiSiteOrigin;
+    const resolved = value.startsWith("http://") || value.startsWith("https://")
+      ? new URL(value)
+      : new URL(value, config.webApiSiteOrigin);
+    if (resolved.origin !== config.webApiSiteOrigin) return false;
+    // Reject scheme-relative leftovers like //evil after stripping origin.
+    if (resolved.pathname.startsWith("//")) return false;
+    return true;
   } catch {
     return false;
   }
@@ -415,10 +421,14 @@ function isAllowedReturnTo(value: string, config: WebApiRouterConfig): boolean {
 
 export function normalizeReturnPath(value: string, config: WebApiRouterConfig): string {
   if (!isAllowedReturnTo(value, config)) return "/app";
-  const resolved = value.startsWith("/")
-    ? new URL(value, config.webApiSiteOrigin)
-    : new URL(value);
-  return `${resolved.pathname}${resolved.search}${resolved.hash}` || "/app";
+  const resolved =
+    value.startsWith("http://") || value.startsWith("https://")
+      ? new URL(value)
+      : new URL(value, config.webApiSiteOrigin);
+  const path = `${resolved.pathname}${resolved.search}${resolved.hash}` || "/app";
+  // Re-validate the path we will store so //host tricks cannot sneak through.
+  if (!isAllowedReturnTo(path, config)) return "/app";
+  return path;
 }
 
 function cors(response: Response, request: Request, config: WebApiRouterConfig): Response {
@@ -451,10 +461,11 @@ function rateLimited(retryAfterSeconds: number): Response {
 async function notifyDmca(
   config: WebApiRouterConfig,
   report: { summary: string; contact: string; ip: string },
-): Promise<void> {
+): Promise<{ ok: true } | { ok: false; message: string }> {
+  // Always persist a durable log line first so a notify failure does not lose the report.
+  console.info(JSON.stringify({ event: "web_api.dmca_report", ...report }));
   if (!config.webApiDmcaNtfyTopic || !config.ntfyServer) {
-    console.info(JSON.stringify({ event: "web_api.dmca_logged", ...report }));
-    return;
+    return { ok: true };
   }
   const url = `${config.ntfyServer}/${config.webApiDmcaNtfyTopic}`;
   const headers: Record<string, string> = {
@@ -464,16 +475,29 @@ async function notifyDmca(
   if (config.ntfyUser && config.ntfyPassword) {
     headers.Authorization = `Basic ${Buffer.from(`${config.ntfyUser}:${config.ntfyPassword}`).toString("base64")}`;
   }
-  await fetch(url, {
-    method: "POST",
-    headers,
-    body: `${report.contact}\n${report.summary}\nip=${report.ip}`,
-  }).catch((error) => {
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers,
+      body: `${report.contact}\n${report.summary}\nip=${report.ip}`,
+    });
+    if (!response.ok) {
+      console.error(
+        JSON.stringify({
+          event: "web_api.dmca_notify_failed",
+          status: response.status,
+        }),
+      );
+      return { ok: false, message: `Notify failed (${response.status})` };
+    }
+    return { ok: true };
+  } catch (error) {
     console.error(
       JSON.stringify({
         event: "web_api.dmca_notify_failed",
         message: error instanceof Error ? error.message : "unknown",
       }),
     );
-  });
+    return { ok: false, message: "Notify failed" };
+  }
 }

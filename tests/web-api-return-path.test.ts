@@ -17,4 +17,10 @@ describe("normalizeReturnPath", () => {
   test("rejects foreign origins", () => {
     expect(normalizeReturnPath("https://evil.example/phish", config as never)).toBe("/app");
   });
+
+  test("rejects same-origin absolute URLs that normalize to scheme-relative paths", () => {
+    expect(
+      normalizeReturnPath("https://jellybot.introvrtlounge.com//attacker.example", config as never),
+    ).toBe("/app");
+  });
 });
