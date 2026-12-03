@@ -42,6 +42,7 @@ import {
 import { autoSyncSlashCommands } from "./discord/command-sync-auto.ts";
 import { BotStateStore } from "./release/bot-state.ts";
 import { startHealthServer, type HealthState } from "./health.ts";
+import { createWebApiRouter } from "./web-api/router.ts";
 import { JellyfinClient } from "./jellyfin.ts";
 import { startJellyfinConnectionLoop } from "./jellyfin-startup.ts";
 import { openSubtitleIndex } from "./subtitles/index-db.ts";
@@ -145,6 +146,10 @@ const webhookDispatcher = config.webhookSharedSecret
     })
   : null;
 
+const webApiHandle = config.webApiEnabled
+  ? createWebApiRouter({ config, jellyfin })
+  : null;
+
 startHealthServer(
   config.healthPort,
   config.appVersion,
@@ -152,14 +157,17 @@ startHealthServer(
     refreshSubtitleHealth();
     return healthState;
   },
-  webhookDispatcher
-    ? {
-        webhooks: {
-          config: { sharedSecret: config.webhookSharedSecret ?? "" },
-          dispatcher: webhookDispatcher,
-        },
-      }
-    : {},
+  {
+    ...(webhookDispatcher
+      ? {
+          webhooks: {
+            config: { sharedSecret: config.webhookSharedSecret ?? "" },
+            dispatcher: webhookDispatcher,
+          },
+        }
+      : {}),
+    ...(webApiHandle ? { webApi: { handle: webApiHandle } } : {}),
+  },
 );
 console.info(`Health server listening on :${config.healthPort}/healthz`);
 if (webhookDispatcher) {
@@ -175,6 +183,15 @@ if (webhookDispatcher) {
     JSON.stringify({
       event: "webhook.disabled",
       reason: "WEBHOOK_SHARED_SECRET not set",
+    }),
+  );
+}
+if (webApiHandle) {
+  console.info(
+    JSON.stringify({
+      event: "web_api.enabled",
+      siteOrigin: config.webApiSiteOrigin,
+      oauthRedirectUri: config.webApiOAuthRedirectUri,
     }),
   );
 }

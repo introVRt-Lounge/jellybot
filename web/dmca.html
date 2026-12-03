@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jellybot copyright / DMCA</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" href="./assets/jellybot_icon.png" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./">Jellybot</a>
+    </header>
+    <main class="section stack">
+      <h1>Copyright / DMCA</h1>
+      <p class="muted">
+        Self-hosted Jellybot instances use the operator's own Jellyfin library. This form reaches the introVRt Lounge
+        operators for the public demo surface.
+      </p>
+      <form id="dmca-form" class="panel stack">
+        <label for="contact">Contact email</label>
+        <input id="contact" name="contact" type="email" required />
+        <label for="summary">Issue summary</label>
+        <textarea id="summary" name="summary" rows="6" required minlength="10"></textarea>
+        <button class="button" type="submit">Submit report</button>
+        <p id="dmca-status" class="muted" hidden></p>
+      </form>
+    </main>
+    <script type="module">
+      const API = window.JELLYBOT_API_ORIGIN || "https://api.jellybot.introvrtlounge.com";
+      const form = document.getElementById("dmca-form");
+      const status = document.getElementById("dmca-status");
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        status.hidden = false;
+        status.textContent = "Sending…";
+        const body = {
+          contact: document.getElementById("contact").value,
+          summary: document.getElementById("summary").value,
+        };
+        const response = await fetch(`${API}/api/v1/dmca/report`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        status.textContent = response.ok ? "Report sent." : `Failed (${response.status}).`;
+      });
+    </script>
+  </body>
+</html>

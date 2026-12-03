@@ -1,6 +1,7 @@
 import { AttachmentBuilder, type Client, type Message, type TextChannel } from "discord.js";
 import { randomUUID } from "node:crypto";
 import type { AppConfig } from "../config.ts";
+import { wrapDiscordSpoiler } from "../discord/spoiler.ts";
 import { cleanup } from "../ffmpeg.ts";
 import type { JellyfinClient } from "../jellyfin.ts";
 import { openSubtitleIndexForResolver } from "../services/clip-item-resolver.ts";
@@ -108,20 +109,19 @@ export async function renderAndPostFulfillmentClip(input: {
       match.confidence === "high"
         ? "your wish is granted"
         : "your wish is granted (best guess - might not be exactly the line)";
-    const content = [
-      `<@${request.requesterDiscordId}> ${heading}`,
-      `> ${truncate(cue, 240)}`,
-      `-# **${artifact.label}** @ ${formatTimestamp(planResult.plan.cueStartSeconds)} - want a different range? \`/quote match:\` and pick this line, or paste this token:`,
-      "```",
-      matchToken,
-      "```",
-    ]
+    const spoiledBody = wrapDiscordSpoiler(
+      [
+        `> ${truncate(cue, 240)}`,
+        `-# **${artifact.label}** @ ${formatTimestamp(planResult.plan.cueStartSeconds)} - want a different range? \`/quote match:\` and pick this line, or paste this token:`,
+      ].join("\n"),
+    );
+    const content = [`<@${request.requesterDiscordId}> ${heading}`, spoiledBody, "```", matchToken, "```"]
       .join("\n")
       .slice(0, 2000);
 
     const attachment = new AttachmentBuilder(artifact.outputPath, {
       name: artifact.attachmentName,
-    });
+    }).setSpoiler(true);
 
     const message: Message = await (channel as TextChannel).send({
       content,

@@ -67,7 +67,7 @@ The bot needs Send Messages and Attach Files in the target channel.
 
 ## `/quote`
 
-Search indexed subtitles and clip the scene around a matched quote. Uses the same ephemeral preview flow as `/clip` (**Post**, **Cancel**, **Try again** with `duration` and `padding`).
+Search indexed subtitles and clip the scene around a matched quote. Uses the same ephemeral preview flow as `/clip` (**Post**, **Cancel**, **Try again** with `duration` and `padding`). Public **Post** wraps the cue + title/timestamp in Discord spoiler tags (and marks the MP4 as a spoiler) so channel scrollers are not spoiled before they click (#132).
 
 ### Options
 

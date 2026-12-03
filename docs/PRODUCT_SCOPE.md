@@ -4,9 +4,9 @@ Canonical scope for automated PR review (`scope-review` check) and human triage.
 
 ## Mission
 
-Help **every member of a Discord guild** get **maximum practical value** from a **large personal or shared Jellyfin library** — movies, TV, music, and any other item types Jellyfin exposes — without leaving Discord.
+Help **every member of a Discord guild** get **maximum practical value** from a **large personal or shared Jellyfin library** — movies, TV, music, and any other item types Jellyfin exposes — primarily in Discord, with an optional **guild-gated web try-it** for the same clip/quote pipeline.
 
-The north star is **use Jellyfin to max effect**: if the media (or metadata) lives in Jellyfin and guild members can discover, clip, or share it in Discord, it is generally in scope.
+The north star is **use Jellyfin to max effect**: if the media (or metadata) lives in Jellyfin and guild members can discover, clip, or share it (Discord or authenticated web), it is generally in scope.
 
 ## In scope
 
@@ -18,6 +18,8 @@ Changes that directly support:
 - **Watchability** — audio track selection, subtitle/lyrics burn-in where applicable, Discord-friendly encodes
 - **Library coverage** — indexing (subtitles, lyrics, or other text sources Jellyfin provides), incremental index, health of index data
 - **Guild UX** — slash commands, ephemeral previews, buttons/modals for clip approval
+- **Guild-gated web try-it** — Discord OAuth + guild membership check, rate-limited quote search + clip preview in the browser (same Jellyfin → ffmpeg pipeline)
+- **Marketing / self-host site** — Cloudflare Pages install funnel for operators who run their own bot
 - **Reliability** — bot health, Jellyfin auth, error messages operators can act on
 - **Ship path for this bot** — CI, Docker/GHCR, Watchtower deploy, release announce **for jellybot only**
 - **Operator docs** — commands, setup, development, security for this repo
@@ -25,10 +27,10 @@ Changes that directly support:
 ## Out of scope (reject or flag)
 
 - Features **not grounded in Jellyfin** (external lyrics APIs, Spotify, etc.) unless they only fill gaps Jellyfin cannot supply and the PR justifies why
-- Unrelated products (other bots, unrelated web apps, generic infra unrelated to jellybot)
-- Features that bypass guild members (admin-only power tools with no member benefit)
+- Unrelated products (other bots, generic infra unrelated to jellybot)
+- Features that bypass guild members (admin-only power tools with no member benefit; anonymous public clip rendering)
 - Unrelated AI/chat bot behavior, moderation, ticketing, or general-purpose Discord utilities
-- Serving or hosting media **outside** the Jellyfin → clip → Discord path
+- Hosting full movies/episodes outside short clip previews
 - Broad refactors with no user-visible or operational benefit to the mission above
 - Secrets, auth, or deployment patterns copied from other projects without jellybot need
 

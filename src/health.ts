@@ -20,6 +20,10 @@ export type StartHealthServerOptions = {
     config: WebhookRouterConfig;
     dispatcher: WebhookDispatcher;
   };
+  /** Discord-guild-gated web try-it API (`/api/v1/*`). */
+  webApi?: {
+    handle: (request: Request) => Promise<Response | null>;
+  };
 };
 
 export function startHealthServer(
@@ -40,6 +44,11 @@ export function startHealthServer(
           options.webhooks.config,
           options.webhooks.dispatcher,
         );
+        if (handled) return handled;
+      }
+
+      if (options.webApi) {
+        const handled = await options.webApi.handle(request);
         if (handled) return handled;
       }
 

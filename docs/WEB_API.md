@@ -1,0 +1,38 @@
+# Web try-it API
+
+Guild-gated browser surface for introVRt Lounge members. Marketing/install/try-it UI lives on Cloudflare Pages (`web/`). The API rides the bot health port behind Traefik at `https://api.jellybot.introvrtlounge.com`.
+
+## Enable
+
+In prod `.env`:
+
+```bash
+WEB_API_ENABLED=1
+DISCORD_CLIENT_SECRET=...          # Discord app OAuth2 secret
+DISCORD_GUILD_ID=1103814778616557638
+WEB_API_SITE_ORIGIN=https://jellybot.introvrtlounge.com
+WEB_API_OAUTH_REDIRECT_URI=https://api.jellybot.introvrtlounge.com/api/v1/auth/callback
+WEB_API_COOKIE_DOMAIN=.introvrtlounge.com
+WEB_API_CORS_ORIGINS=https://jellybot.introvrtlounge.com
+```
+
+Register the redirect URI on the Discord application OAuth2 settings. Scopes used: `identify`, `guilds.members.read`.
+
+## Routes
+
+| Method | Path | Auth | Notes |
+| --- | --- | --- | --- |
+| GET | `/api/v1/auth/login` | no | Redirects to Discord |
+| GET | `/api/v1/auth/callback` | no | Sets session cookie, redirects to site |
+| POST | `/api/v1/auth/logout` | session | Clears cookie |
+| GET | `/api/v1/auth/me` | session | `{ userId, username }` |
+| GET | `/api/v1/quotes/suggest?q=` | session | Rate-limited suggest |
+| POST | `/api/v1/quotes/preview` | session | Renders MP4 preview |
+| GET | `/api/v1/quotes/preview/:id` | session | Downloads preview bytes |
+| POST | `/api/v1/dmca/report` | no | Rate-limited ntfy notify |
+
+Non-members get redirected to `/app.html?error=not_a_member`.
+
+## Traefik
+
+Point `api.jellybot.introvrtlounge.com` at the jellybot container port `8080` (same as `/healthz`). Keep `/hooks/*` and `/api/v1/*` on that host; marketing stays on Pages.
