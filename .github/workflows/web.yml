@@ -27,4 +27,6 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Repo uses bun.lock; force npm so the deploy job does not require bun on PATH.
+          packageManager: npm
           command: pages deploy web --project-name=jellybot --branch=main --commit-dirty=true
