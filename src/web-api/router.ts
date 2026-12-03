@@ -45,6 +45,7 @@ export type WebApiRouterConfig = Pick<
   | "webApiSiteOrigin"
   | "webApiOAuthRedirectUri"
   | "webApiCookieDomain"
+  | "webApiGuildId"
   | "discordClientId"
   | "discordClientSecret"
   | "discordGuildId"
@@ -327,12 +328,16 @@ function requireSession(request: Request, sessions: WebSessionStore) {
   return session;
 }
 
+function webApiMembershipGuildId(config: WebApiRouterConfig): string | undefined {
+  return config.webApiGuildId?.trim() || config.discordGuildId?.trim() || undefined;
+}
+
 async function handleLogin(
   url: URL,
   config: WebApiRouterConfig,
   oauthStates: OAuthStateStore,
 ): Promise<Response> {
-  if (!config.discordClientSecret || !config.discordGuildId || !config.webApiOAuthRedirectUri) {
+  if (!config.discordClientSecret || !webApiMembershipGuildId(config) || !config.webApiOAuthRedirectUri) {
     return jsonError(503, "Web auth is not configured");
   }
   const state = randomBytes(16).toString("hex");
@@ -361,7 +366,8 @@ async function handleCallback(
   oauthStates: OAuthStateStore,
   fetchImpl: typeof fetch,
 ): Promise<Response> {
-  if (!config.discordClientSecret || !config.discordGuildId || !config.webApiOAuthRedirectUri) {
+  const guildId = webApiMembershipGuildId(config);
+  if (!config.discordClientSecret || !guildId || !config.webApiOAuthRedirectUri) {
     return jsonError(503, "Web auth is not configured");
   }
   const code = url.searchParams.get("code");
@@ -381,7 +387,7 @@ async function handleCallback(
   });
   const member = await fetchCurrentGuildMember({
     accessToken: token.access_token,
-    guildId: config.discordGuildId,
+    guildId,
     fetchImpl,
   });
   if (!member) {

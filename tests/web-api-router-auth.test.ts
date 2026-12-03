@@ -15,9 +15,10 @@ function baseConfig(overrides: Partial<WebApiRouterConfig> = {}): WebApiRouterCo
     webApiSiteOrigin: "https://jellybot.introvrtlounge.com",
     webApiOAuthRedirectUri: "https://api.jellybot.introvrtlounge.com/api/v1/auth/callback",
     webApiCookieDomain: ".introvrtlounge.com",
+    webApiGuildId: "guild-1",
     discordClientId: "client",
     discordClientSecret: "secret",
-    discordGuildId: "guild-1",
+    discordGuildId: "guild-command",
     subtitleDbPath: "/tmp/nope.db",
     clipTempDir: "/tmp/clips",
     maxClipSeconds: 180,
@@ -52,6 +53,24 @@ describe("web API auth routes", () => {
     expect(location).toContain("https://discord.com/api/oauth2/authorize");
     expect(location).toContain("client_id=client");
     expect(location).toContain("guilds.members.read");
+  });
+
+  test("login uses webApiGuildId and does not require discordGuildId alone", async () => {
+    const handle = createWebApiRouter({
+      config: baseConfig({ discordGuildId: undefined, webApiGuildId: "lounge" }),
+      jellyfin: {} as never,
+    });
+    const response = await handle(new Request("https://api.example/api/v1/auth/login"));
+    expect(response!.status).toBe(302);
+  });
+
+  test("login 503 when no membership guild configured", async () => {
+    const handle = createWebApiRouter({
+      config: baseConfig({ discordGuildId: undefined, webApiGuildId: undefined }),
+      jellyfin: {} as never,
+    });
+    const response = await handle(new Request("https://api.example/api/v1/auth/login"));
+    expect(response!.status).toBe(503);
   });
 
   test("me requires a session cookie", async () => {

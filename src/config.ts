@@ -97,6 +97,12 @@ export type AppConfig = {
   webApiOAuthRedirectUri: string;
   /** Cookie Domain for cross-subdomain session (e.g. .introvrtlounge.com). */
   webApiCookieDomain?: string;
+  /**
+   * Guild used for try-it membership gate (`guilds.members.read`).
+   * Defaults to DISCORD_GUILD_ID; set WEB_API_GUILD_ID when the primary
+   * command guild is Bottitesto but try-it is IntroVRt Lounge.
+   */
+  webApiGuildId?: string;
   ntfyServer?: string;
   ntfyUser?: string;
   ntfyPassword?: string;
@@ -175,6 +181,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       env.WEB_API_OAUTH_REDIRECT_URI?.trim() ||
       "https://api.jellybot.introvrtlounge.com/api/v1/auth/callback",
     webApiCookieDomain: env.WEB_API_COOKIE_DOMAIN?.trim() || ".introvrtlounge.com",
+    webApiGuildId:
+      env.WEB_API_GUILD_ID?.trim() || env.DISCORD_GUILD_ID?.trim() || undefined,
     ntfyServer: env.NTFY_SERVER?.trim().replace(/\/+$/, "") || undefined,
     ntfyUser: env.NTFY_USER?.trim().replace(/^"|"$/g, "") || undefined,
     ntfyPassword: env.NTFY_PASSWORD?.trim().replace(/^"|"$/g, "") || undefined,

@@ -18,6 +18,14 @@ services:
     labels:
       - com.centurylinklabs.watchtower.enable=true
       - com.centurylinklabs.watchtower.scope=minutely
+      # Public try-it + health (hooks stay docker-DNS only via PathPrefix).
+      - traefik.enable=true
+      - traefik.http.routers.jellybot-api.rule=Host(`api.jellybot.introvrtlounge.com`) && (PathPrefix(`/api/v1`) || PathPrefix(`/healthz`))
+      - traefik.http.routers.jellybot-api.entrypoints=websecure
+      - traefik.http.routers.jellybot-api.tls.certresolver=cloudflare
+      - traefik.http.routers.jellybot-api.middlewares=secureHeaders@file
+      - traefik.http.services.jellybot-api.loadbalancer.server.port=8080
+      - traefik.http.services.jellybot-api.loadbalancer.passHostHeader=true
     networks:
       - traefik_net
 
