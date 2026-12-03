@@ -1,0 +1,4 @@
+/*
+  # Keep Pages HTML scripts executable; Rocket Loader rewrites type="module".
+  # (Script tags also set data-cfasync="false".)
+  X-Content-Type-Options: nosniff
