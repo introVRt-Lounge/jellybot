@@ -50,7 +50,7 @@ async function refreshAuth() {
 }
 
 loginBtn.addEventListener("click", () => {
-  const returnTo = `${window.location.origin}/app.html`;
+  const returnTo = `${window.location.origin}/app`;
   window.location.href = `${API_ORIGIN}/api/v1/auth/login?return_to=${encodeURIComponent(returnTo)}`;
 });
 

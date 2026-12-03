@@ -31,7 +31,7 @@ Register the redirect URI on the Discord application OAuth2 settings. Scopes use
 | GET | `/api/v1/quotes/preview/:id` | session | Downloads preview bytes |
 | POST | `/api/v1/dmca/report` | no | Rate-limited ntfy notify |
 
-Non-members get redirected to `/app.html?error=not_a_member`.
+Non-members get redirected to `/app?error=not_a_member`.
 
 ## Traefik
 

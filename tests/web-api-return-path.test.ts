@@ -7,6 +7,7 @@ const config = {
 
 describe("normalizeReturnPath", () => {
   test("keeps same-origin absolute paths", () => {
+    expect(normalizeReturnPath("/app", config as never)).toBe("/app");
     expect(normalizeReturnPath("/app.html", config as never)).toBe("/app.html");
   });
 

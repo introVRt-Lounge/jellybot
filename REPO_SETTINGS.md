@@ -159,13 +159,14 @@ Do **not** trigger on every `issues.opened` event. File via the **Agent task** t
 | **CF project** | `jellybot` (create in Cloudflare dashboard on first deploy) |
 | **Web API** | `https://api.jellybot.introvrtlounge.com` → Traefik → `jellybot:8080` with `WEB_API_ENABLED=1` |
 | **Copyright / DMCA** | Public form `/dmca.html` → `POST /api/v1/dmca/report` → ntfy topic **`jellybot-dmca`** · [docs/DMCA.md](docs/DMCA.md) |
-| **Operator docs (MkDocs)** | https://introvrt-lounge.github.io/jellybot/ (migrate custom domain after CF Pages cutover if desired) |
+| **Operator docs (MkDocs)** | https://introvrt-lounge.github.io/jellybot/ |
 
-DNS cutover for marketing:
+DNS cutover for marketing (done):
 
-1. Create Cloudflare Pages project + connect GitHub workflow
-2. Add custom domain `jellybot.introvrtlounge.com` in Cloudflare Pages
-3. Point `jellybot` CNAME at Cloudflare Pages target (retire GitHub Pages CNAME when ready)
+1. Cloudflare Pages project `jellybot` + `.github/workflows/web.yml`
+2. Custom domain `jellybot.introvrtlounge.com` on the Pages project (status active)
+3. Zone CNAME `jellybot` → `jellybot.pages.dev` (proxied)
+4. GitHub Pages custom domain retired (`docs/CNAME` removed; MkDocs stays on `github.io`)
 
 ## Docs site (technical reference)
 
@@ -173,4 +174,4 @@ DNS cutover for marketing:
 |---|---|
 | **Target URL** | https://introvrt-lounge.github.io/jellybot/ |
 | **Build** | MkDocs workflow → GitHub Pages |
-| **Custom domain (legacy)** | `docs/CNAME` pointed at GitHub Pages — superseded by CF marketing site on `jellybot.introvrtlounge.com` |
+| **Custom domain** | None - marketing owns `jellybot.introvrtlounge.com` via Cloudflare Pages |
