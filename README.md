@@ -7,9 +7,10 @@ Discord slash command bot that searches your local Jellyfin library and posts vi
 [![CI](https://github.com/introVRt-Lounge/jellybot/actions/workflows/ci.yml/badge.svg)](https://github.com/introVRt-Lounge/jellybot/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/introVRt-Lounge/jellybot)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://introvrt-lounge.github.io/jellybot/)
+[![Site](https://img.shields.io/badge/site-jellybot.introvrtlounge.com-1f8a7a)](https://jellybot.introvrtlounge.com)
 [![GHCR](https://img.shields.io/badge/container-ghcr.io%2Fintrovrt--lounge%2Fjellybot-2496ED?logo=docker&logoColor=white)](https://github.com/introVRt-Lounge/jellybot/pkgs/container/jellybot)
 
-Links: [Contributing](CONTRIBUTING.md) · [Issue → deployment](docs/ISSUE_TO_DEPLOYMENT.md) · [Security](SECURITY.md) · [Support](SUPPORT.md) · [Docs](https://introvrt-lounge.github.io/jellybot/) · [Discord setup](DISCORD_SETUP.md)
+Links: [Site](https://jellybot.introvrtlounge.com) · [Contributing](CONTRIBUTING.md) · [Issue → deployment](docs/ISSUE_TO_DEPLOYMENT.md) · [Security](SECURITY.md) · [Support](SUPPORT.md) · [Docs](https://introvrt-lounge.github.io/jellybot/) · [Discord setup](DISCORD_SETUP.md)
 
 ## What it does
 
@@ -106,7 +107,7 @@ That walks Jellyfin items with subtitles and stores cue text in SQLite FTS. Re-r
 
 The subtitle index is a **multi-GB derived cache** (not throwaway state). Store it on a **host bind mount** (`JELLYBOT_DATA_HOST_DIR`, default `./data`) so `docker_comprehensive` Borg picks it up. See [docs/architecture.md](docs/architecture.md#subtitle-index) and [docs/caps-and-limits.md](docs/caps-and-limits.md) for coverage tiers (Jellyfin subs, OpenSubtitles, Whisper long-tail).
 
-**Docs / marketing site:** https://jellybot.introvrtlounge.com (GitHub Pages + custom domain; built from `docs/` on each push to `main`).
+**Marketing / try-it site:** https://jellybot.introvrtlounge.com (Cloudflare Pages from `web/`). **Operator MkDocs:** https://introvrt-lounge.github.io/jellybot/. Guild-gated web API notes: [docs/WEB_API.md](docs/WEB_API.md).
 
 The runtime container:
 

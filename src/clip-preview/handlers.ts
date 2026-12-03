@@ -6,6 +6,7 @@ import {
   type TextChannel,
 } from "discord.js";
 import type { AppConfig } from "../config.ts";
+import { formatPublicQuotePostContent } from "../discord/spoiler.ts";
 import { formatDiscordUploadLimit, maxClipMbForDiscordUpload } from "../discord-upload.ts";
 import type { JellyfinClient } from "../jellyfin.ts";
 import { cleanup } from "../ffmpeg.ts";
@@ -164,8 +165,17 @@ export async function handleClipPreviewButton(
       const attachment = new AttachmentBuilder(claimed.outputPath, {
         name: claimed.attachmentName,
       });
+      if (claimed.command === "quote") {
+        attachment.setSpoiler(true);
+      }
 
-      const publicContent = [...claimed.previewLines, `-# Requested by <@${claimed.ownerUserId}>`].join("\n");
+      const publicContent =
+        claimed.command === "quote"
+          ? formatPublicQuotePostContent({
+              previewLines: claimed.previewLines,
+              requesterUserId: claimed.ownerUserId,
+            })
+          : [...claimed.previewLines, `-# Requested by <@${claimed.ownerUserId}>`].join("\n");
 
       await (channel as TextChannel).send({
         content: publicContent,

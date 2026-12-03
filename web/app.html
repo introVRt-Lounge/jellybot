@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jellybot try-it</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="./assets/jellybot_icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./">
+        <img src="./assets/jellybot_icon.png" alt="" width="42" height="42" />
+        Jellybot
+      </a>
+      <nav class="nav">
+        <a href="./install.html">Install</a>
+        <a href="./app.html">Try it</a>
+      </nav>
+    </header>
+
+    <main class="section stack">
+      <h1>Member try-it</h1>
+      <p class="muted">
+        Sign in with Discord. Access is limited to introVRt Lounge members. Previews are rate-limited and watermarked
+        like Discord clips.
+      </p>
+
+      <div id="auth-panel" class="panel stack">
+        <p id="auth-status">Checking session…</p>
+        <div class="cta-row">
+          <button class="button" id="login-btn" type="button" hidden>Sign in with Discord</button>
+          <button class="button secondary" id="logout-btn" type="button" hidden>Sign out</button>
+        </div>
+        <p id="auth-error" class="muted" hidden></p>
+      </div>
+
+      <div id="try-panel" class="panel stack" hidden>
+        <label for="quote-q">Search a quote</label>
+        <input id="quote-q" type="search" placeholder="e.g. are they heavy" autocomplete="off" />
+        <ul id="quote-results" class="results"></ul>
+        <div id="preview-box" class="stack" hidden>
+          <p id="preview-meta" class="muted"></p>
+          <video id="preview-video" controls playsinline style="width: 100%; border-radius: 12px"></video>
+        </div>
+      </div>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

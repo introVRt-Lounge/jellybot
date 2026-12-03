@@ -79,6 +79,8 @@ export type AppConfig = {
   supercutMaxMb: number;
   /** PNG burned into clip/quote renders; unset disables overlay. */
   watermarkPath?: string;
+  /** Discord OAuth client secret for web try-it (optional until WEB_API_ENABLED=1). */
+  discordClientSecret?: string;
   /** Public REST API for web try-it (disabled unless WEB_API_ENABLED=1). */
   webApiEnabled: boolean;
   webApiCorsOrigins: string[];
@@ -89,6 +91,12 @@ export type AppConfig = {
   webApiDmcaRateLimitWindowMs: number;
   webApiDmcaRateLimitMax: number;
   webApiDmcaNtfyTopic?: string;
+  /** Marketing / try-it origin (Cloudflare Pages). */
+  webApiSiteOrigin: string;
+  /** OAuth redirect URI registered on the Discord application. */
+  webApiOAuthRedirectUri: string;
+  /** Cookie Domain for cross-subdomain session (e.g. .introvrtlounge.com). */
+  webApiCookieDomain?: string;
   ntfyServer?: string;
   ntfyUser?: string;
   ntfyPassword?: string;
@@ -150,6 +158,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     supercutCoalesceGapMs: Number(env.SUPERCUT_COALESCE_GAP_MS ?? 1500),
     supercutMaxMb: Number(env.SUPERCUT_MAX_MB ?? 24),
     watermarkPath: resolveWatermarkPath(env),
+    discordClientSecret: env.DISCORD_CLIENT_SECRET?.trim() || undefined,
     webApiEnabled: env.WEB_API_ENABLED?.trim() === "1",
     webApiCorsOrigins: parseWebApiCorsOrigins(env),
     webApiPreviewTtlMs: Number(env.WEB_API_PREVIEW_TTL_MS ?? 900_000),
@@ -159,6 +168,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     webApiDmcaRateLimitWindowMs: Number(env.WEB_API_DMCA_RATE_LIMIT_WINDOW ?? 900) * 1000,
     webApiDmcaRateLimitMax: Number(env.WEB_API_DMCA_RATE_LIMIT_MAX ?? 5),
     webApiDmcaNtfyTopic: env.WEB_API_DMCA_NTFY_TOPIC?.trim() || undefined,
+    webApiSiteOrigin: (
+      env.WEB_API_SITE_ORIGIN?.trim() || "https://jellybot.introvrtlounge.com"
+    ).replace(/\/+$/, ""),
+    webApiOAuthRedirectUri:
+      env.WEB_API_OAUTH_REDIRECT_URI?.trim() ||
+      "https://api.jellybot.introvrtlounge.com/api/v1/auth/callback",
+    webApiCookieDomain: env.WEB_API_COOKIE_DOMAIN?.trim() || ".introvrtlounge.com",
     ntfyServer: env.NTFY_SERVER?.trim().replace(/\/+$/, "") || undefined,
     ntfyUser: env.NTFY_USER?.trim().replace(/^"|"$/g, "") || undefined,
     ntfyPassword: env.NTFY_PASSWORD?.trim().replace(/^"|"$/g, "") || undefined,

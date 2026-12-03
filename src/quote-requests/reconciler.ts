@@ -1,6 +1,7 @@
 import type { Client, Message, TextChannel } from "discord.js";
 import { runDeferredSync, yieldToEventLoop } from "../autocomplete.ts";
 import type { AppConfig } from "../config.ts";
+import { wrapDiscordSpoiler } from "../discord/spoiler.ts";
 import { displayTitleWithYear } from "../display-title.ts";
 import { formatEpisodeLabel, type JellyfinClient } from "../jellyfin.ts";
 import { RadarrApiError, RadarrClient } from "../radarr/client.ts";
@@ -292,14 +293,15 @@ export function formatFulfillmentMessage(
       ? "I'm pretty sure this is the one."
       : "Best guess - might not be exactly the line you wanted.";
 
-  return [
-    `<@${request.requesterDiscordId}> your wish is granted.`,
-    `> ${truncate(cue, 240)}`,
-    `-# **${title}** @ ${timestamp} - ${confidenceNote} Clip it with \`/quote match:\` and pick this line, or paste the token below.`,
-    "```",
-    matchToken,
-    "```",
-  ].join("\n");
+  const spoiledBody = wrapDiscordSpoiler(
+    [
+      `> ${truncate(cue, 240)}`,
+      `-# **${title}** @ ${timestamp} - ${confidenceNote} Clip it with \`/quote match:\` and pick this line, or paste the token below.`,
+    ].join("\n"),
+  );
+  return [`<@${request.requesterDiscordId}> your wish is granted.`, spoiledBody, "```", matchToken, "```"].join(
+    "\n",
+  );
 }
 
 function displayMatchTitle(match: QuoteRequestMatch): string {
