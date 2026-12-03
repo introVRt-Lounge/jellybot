@@ -40,6 +40,10 @@ Traefik: see `deploy/prod/docker-compose.host.example.yml` labels for
 
 Non-members get redirected to `/app?error=not_a_member`.
 
+## Proving OAuth end-to-end
+
+Use the headed Playwright handoff (operator logs into Discord once; agent reuses the persistent profile). Scripts: `scripts/playwright/discord-once-login.mjs` and `discord-hit-authorize.mjs`. Full runbook: `docs/DISCORD_SMOKE_TESTING.md` and skill `discord-user-token-smoke-testing`. Do not inject Discord user tokens into the browser to "skip" consent.
+
 ## Traefik
 
 Point `jellybot-api.introvrtlounge.com` at the jellybot container port `8080` (same as `/healthz`). Keep `/hooks/*` docker-DNS-only; marketing stays on Pages.
