@@ -1,6 +1,6 @@
 # Web try-it API
 
-Guild-gated browser surface for introVRt Lounge members. Marketing/install/try-it UI lives on Cloudflare Pages (`web/`). The API rides the bot health port behind Traefik at `https://api.jellybot.introvrtlounge.com`.
+Guild-gated browser surface for introVRt Lounge members. Marketing/install/try-it UI lives on Cloudflare Pages (`web/`). The API rides the bot health port behind Traefik at `https://jellybot-api.introvrtlounge.com`.
 
 ## Enable
 
@@ -13,7 +13,7 @@ DISCORD_CLIENT_SECRET=...          # Discord app OAuth2 secret (jellybot app)
 # command sync primary (often Bottitesto) separate via WEB_API_GUILD_ID.
 WEB_API_GUILD_ID=1103814778616557638
 WEB_API_SITE_ORIGIN=https://jellybot.introvrtlounge.com
-WEB_API_OAUTH_REDIRECT_URI=https://api.jellybot.introvrtlounge.com/api/v1/auth/callback
+WEB_API_OAUTH_REDIRECT_URI=https://jellybot-api.introvrtlounge.com/api/v1/auth/callback
 WEB_API_COOKIE_DOMAIN=.introvrtlounge.com
 WEB_API_CORS_ORIGINS=https://jellybot.introvrtlounge.com
 ```
@@ -23,7 +23,7 @@ Register the redirect URI on the **jellybot** Discord application OAuth2 setting
 Scopes used: `identify`, `guilds.members.read`.
 
 Traefik: see `deploy/prod/docker-compose.host.example.yml` labels for
-`api.jellybot.introvrtlounge.com` → container `:8080` (`/api/v1` + `/healthz` only).
+`jellybot-api.introvrtlounge.com` → container `:8080` (`/api/v1` + `/healthz` only).
 
 ## Routes
 
@@ -42,4 +42,6 @@ Non-members get redirected to `/app?error=not_a_member`.
 
 ## Traefik
 
-Point `api.jellybot.introvrtlounge.com` at the jellybot container port `8080` (same as `/healthz`). Keep `/hooks/*` and `/api/v1/*` on that host; marketing stays on Pages.
+Point `jellybot-api.introvrtlounge.com` at the jellybot container port `8080` (same as `/healthz`). Keep `/hooks/*` docker-DNS-only; marketing stays on Pages.
+
+Use the first-level host `jellybot-api` (not `api.jellybot`): Cloudflare Universal SSL covers `*.introvrtlounge.com` only one label deep.

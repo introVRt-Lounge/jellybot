@@ -157,7 +157,7 @@ Do **not** trigger on every `issues.opened` event. File via the **Agent task** t
 | **Marketing build** | Cloudflare Pages — `.github/workflows/web.yml`, source `web/` |
 | **CF secrets** | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (repo Actions secrets) |
 | **CF project** | `jellybot` (create in Cloudflare dashboard on first deploy) |
-| **Web API** | `https://api.jellybot.introvrtlounge.com` → Traefik (`/api/v1`, `/healthz`) → `jellybot:8080` with `WEB_API_ENABLED=1` + `WEB_API_GUILD_ID` (Lounge) |
+| **Web API** | `https://jellybot-api.introvrtlounge.com` → Traefik (`/api/v1`, `/healthz`) → `jellybot:8080` with `WEB_API_ENABLED=1` + `WEB_API_GUILD_ID` (Lounge) |
 | **Copyright / DMCA** | Public form `/dmca.html` → `POST /api/v1/dmca/report` → ntfy topic **`jellybot-dmca`** · [docs/DMCA.md](docs/DMCA.md) |
 | **Operator docs (MkDocs)** | https://introvrt-lounge.github.io/jellybot/ |
 

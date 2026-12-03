@@ -179,7 +179,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     ).replace(/\/+$/, ""),
     webApiOAuthRedirectUri:
       env.WEB_API_OAUTH_REDIRECT_URI?.trim() ||
-      "https://api.jellybot.introvrtlounge.com/api/v1/auth/callback",
+      "https://jellybot-api.introvrtlounge.com/api/v1/auth/callback",
     webApiCookieDomain: env.WEB_API_COOKIE_DOMAIN?.trim() || ".introvrtlounge.com",
     webApiGuildId:
       env.WEB_API_GUILD_ID?.trim() || env.DISCORD_GUILD_ID?.trim() || undefined,

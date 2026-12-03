@@ -1,4 +1,4 @@
-const API_ORIGIN = window.JELLYBOT_API_ORIGIN || "https://api.jellybot.introvrtlounge.com";
+const API_ORIGIN = window.JELLYBOT_API_ORIGIN || "https://jellybot-api.introvrtlounge.com";
 
 const authStatus = document.getElementById("auth-status");
 const authError = document.getElementById("auth-error");

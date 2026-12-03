@@ -13,7 +13,7 @@ function baseConfig(overrides: Partial<WebApiRouterConfig> = {}): WebApiRouterCo
     webApiDmcaRateLimitWindowMs: 900_000,
     webApiDmcaRateLimitMax: 5,
     webApiSiteOrigin: "https://jellybot.introvrtlounge.com",
-    webApiOAuthRedirectUri: "https://api.jellybot.introvrtlounge.com/api/v1/auth/callback",
+    webApiOAuthRedirectUri: "https://jellybot-api.introvrtlounge.com/api/v1/auth/callback",
     webApiCookieDomain: ".introvrtlounge.com",
     webApiGuildId: "guild-1",
     discordClientId: "client",
