@@ -21,9 +21,13 @@ import { OAuthStateStore } from "./oauth-state.ts";
 import { WebPreviewStore } from "./preview-store.ts";
 import { SlidingWindowRateLimiter } from "./rate-limit.ts";
 import {
+  buildOAuthStateCookie,
   buildSessionCookie,
+  clearOAuthStateCookie,
   clearSessionCookie,
+  parseNamedCookie,
   parseSessionCookie,
+  OAUTH_STATE_COOKIE,
   WebSessionStore,
 } from "./sessions.ts";
 
@@ -87,6 +91,12 @@ export function createWebApiRouter(deps: WebApiDeps) {
   const oauthStates = deps.oauthStates ?? new OAuthStateStore();
   const fetchImpl = deps.fetchImpl ?? fetch;
 
+  // Periodic sweep so expired preview MP4s do not wait for another download.
+  const reapTimer = setInterval(() => {
+    void previews.reapExpired();
+  }, 60_000);
+  reapTimer.unref?.();
+
   return async function tryHandleWebApi(request: Request): Promise<Response | null> {
     if (!deps.config.webApiEnabled) return null;
 
@@ -103,7 +113,7 @@ export function createWebApiRouter(deps: WebApiDeps) {
       }
       if (url.pathname === "/api/v1/auth/callback" && request.method === "GET") {
         return cors(
-          await handleCallback(url, deps.config, sessions, oauthStates, fetchImpl),
+          await handleCallback(url, request.headers.get("cookie"), deps.config, sessions, oauthStates, fetchImpl),
           request,
           deps.config,
         );
@@ -146,7 +156,10 @@ export function createWebApiRouter(deps: WebApiDeps) {
         if (q.length < 2) {
           return cors(Response.json({ results: [] }), request, deps.config);
         }
-        const results = await searchQuotesOffThread(deps.config.subtitleDbPath, q, 12, undefined, 8_000);
+        // interactive: true — never kill the shared Discord search worker / sync-fallback (#234 P1).
+        const results = await searchQuotesOffThread(deps.config.subtitleDbPath, q, 12, undefined, 8_000, {
+          interactive: true,
+        });
         return cors(
           Response.json({
             results: results.map((row) => ({
@@ -332,11 +345,18 @@ async function handleLogin(
     redirectUri: config.webApiOAuthRedirectUri,
     state,
   });
-  return Response.redirect(authorize, 302);
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: authorize,
+      "Set-Cookie": buildOAuthStateCookie(state, config.webApiCookieDomain),
+    },
+  });
 }
 
 async function handleCallback(
   url: URL,
+  cookieHeader: string | null,
   config: WebApiRouterConfig,
   sessions: WebSessionStore,
   oauthStates: OAuthStateStore,
@@ -347,8 +367,9 @@ async function handleCallback(
   }
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
+  const browserState = parseNamedCookie(cookieHeader, OAUTH_STATE_COOKIE);
   const pending = state ? oauthStates.take(state) : null;
-  if (!code || !pending) {
+  if (!code || !pending || !state || !browserState || browserState !== state) {
     return jsonError(400, "Invalid OAuth state");
   }
 
@@ -366,21 +387,23 @@ async function handleCallback(
   });
   if (!member) {
     const denied = new URL("/app?error=not_a_member", config.webApiSiteOrigin);
-    return Response.redirect(denied.toString(), 302);
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: denied.toString(),
+        "Set-Cookie": clearOAuthStateCookie(config.webApiCookieDomain),
+      },
+    });
   }
   const session = sessions.create(member);
   const destination = new URL(pending.returnPath || "/app", config.webApiSiteOrigin);
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: destination.toString(),
-      "Set-Cookie": buildSessionCookie(
-        session.id,
-        Math.floor(SESSION_TTL_MS / 1000),
-        config.webApiCookieDomain,
-      ),
-    },
-  });
+  const headers = new Headers({ Location: destination.toString() });
+  headers.append(
+    "Set-Cookie",
+    buildSessionCookie(session.id, Math.floor(SESSION_TTL_MS / 1000), config.webApiCookieDomain),
+  );
+  headers.append("Set-Cookie", clearOAuthStateCookie(config.webApiCookieDomain));
+  return new Response(null, { status: 302, headers });
 }
 
 function isAllowedReturnTo(value: string, config: WebApiRouterConfig): boolean {

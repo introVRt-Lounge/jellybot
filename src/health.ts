@@ -35,7 +35,16 @@ export function startHealthServer(
   return Bun.serve({
     hostname: "0.0.0.0",
     port,
-    async fetch(request) {
+    // Web quote previews can take >10s (Jellyfin + ffmpeg). Bun's default
+    // idleTimeout closes the socket while the handler is still rendering.
+    idleTimeout: 120,
+    async fetch(request, server) {
+      const path = new URL(request.url).pathname;
+      if (path.startsWith("/api/v1/quotes/preview") && request.method === "POST") {
+        // Per-request allowance for long ffmpeg work (seconds).
+        server.timeout(request, 180);
+      }
+
       // Webhook routes get first crack so /hooks/radarr etc. don't fall
       // through to the health 404 path.
       if (options.webhooks) {
@@ -52,7 +61,6 @@ export function startHealthServer(
         if (handled) return handled;
       }
 
-      const path = new URL(request.url).pathname;
       if (path !== "/healthz" && path !== "/health") {
         return new Response("Not Found", { status: 404 });
       }

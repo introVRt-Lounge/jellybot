@@ -21,6 +21,7 @@ export class WebPreviewStore {
     input: Omit<WebPreviewRecord, "id" | "expiresAt">,
     now = Date.now(),
   ): WebPreviewRecord {
+    void this.reapExpired(now);
     const id = randomBytes(16).toString("hex");
     const record: WebPreviewRecord = {
       ...input,
@@ -32,6 +33,7 @@ export class WebPreviewStore {
   }
 
   get(id: string, now = Date.now()): WebPreviewRecord | null {
+    void this.reapExpired(now);
     const record = this.previews.get(id);
     if (!record) return null;
     if (record.expiresAt <= now) {
@@ -46,5 +48,17 @@ export class WebPreviewStore {
     if (!record) return;
     this.previews.delete(id);
     await unlink(record.outputPath).catch(() => undefined);
+  }
+
+  /** Drop expired preview rows + files without waiting for another download. */
+  async reapExpired(now = Date.now()): Promise<number> {
+    let removed = 0;
+    for (const [id, record] of this.previews) {
+      if (record.expiresAt <= now) {
+        await this.delete(id);
+        removed += 1;
+      }
+    }
+    return removed;
   }
 }

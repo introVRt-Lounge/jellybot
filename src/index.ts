@@ -187,13 +187,7 @@ if (webhookDispatcher) {
   );
 }
 if (webApiHandle) {
-  console.info(
-    JSON.stringify({
-      event: "web_api.enabled",
-      siteOrigin: config.webApiSiteOrigin,
-      oauthConfigured: Boolean(config.discordClientSecret && config.discordGuildId),
-    }),
-  );
+  console.info(JSON.stringify({ event: "web_api.enabled" }));
 }
 
 const client = new Client({

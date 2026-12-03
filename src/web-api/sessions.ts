@@ -41,6 +41,7 @@ export class WebSessionStore {
 }
 
 export const SESSION_COOKIE = "jellybot_web_session";
+export const OAUTH_STATE_COOKIE = "jellybot_oauth_state";
 
 export function parseSessionCookie(cookieHeader: string | null): string | null {
   if (!cookieHeader) return null;
@@ -66,4 +67,26 @@ export function buildSessionCookie(
 export function clearSessionCookie(cookieDomain?: string): string {
   const domain = cookieDomain ? `; Domain=${cookieDomain}` : "";
   return `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax${domain}; Max-Age=0`;
+}
+
+export function parseNamedCookie(cookieHeader: string | null, name: string): string | null {
+  if (!cookieHeader) return null;
+  for (const part of cookieHeader.split(";")) {
+    const [rawName, ...rest] = part.trim().split("=");
+    if (rawName === name) {
+      const value = rest.join("=").trim();
+      return value || null;
+    }
+  }
+  return null;
+}
+
+export function buildOAuthStateCookie(state: string, cookieDomain?: string): string {
+  const domain = cookieDomain ? `; Domain=${cookieDomain}` : "";
+  return `${OAUTH_STATE_COOKIE}=${state}; Path=/; HttpOnly; Secure; SameSite=Lax${domain}; Max-Age=600`;
+}
+
+export function clearOAuthStateCookie(cookieDomain?: string): string {
+  const domain = cookieDomain ? `; Domain=${cookieDomain}` : "";
+  return `${OAUTH_STATE_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax${domain}; Max-Age=0`;
 }
