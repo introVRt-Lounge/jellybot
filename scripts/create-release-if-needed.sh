@@ -16,7 +16,12 @@ write_output() {
 write_output created false
 write_output tag ""
 
-latest_tag="$(gh release list --repo "${repo}" --limit 1 --json tagName --jq '.[0].tagName // empty')"
+# Only semver product tags. Ignore pr-attach-proof-* and other tooling releases
+# that would otherwise poison arithmetic under `set -u` (e.g. `pr` unbound).
+latest_tag="$(
+  gh release list --repo "${repo}" --limit 50 --json tagName \
+    --jq '[.[].tagName | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))][0] // empty'
+)"
 if [ -z "${latest_tag}" ]; then
   latest_tag="v0.0.0"
 fi
@@ -45,18 +50,19 @@ if [ "${has_feat}" = false ] && [ "${has_fix}" = false ]; then
   exit 0
 fi
 
-version="${latest_tag#v}"
-major="${version%%.*}"
-rest="${version#*.}"
-minor="${rest%%.*}"
-patch="${rest#*.}"
-patch="${patch%%-*}"
+if [[ ! "${latest_tag}" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+  echo "Refusing to bump non-semver baseline tag: ${latest_tag}" >&2
+  exit 1
+fi
+major="${BASH_REMATCH[1]}"
+minor="${BASH_REMATCH[2]}"
+patch="${BASH_REMATCH[3]}"
 
 if [ "${has_feat}" = true ]; then
-  minor=$((minor + 1))
+  minor=$((10#${minor} + 1))
   patch=0
 else
-  patch=$((patch + 1))
+  patch=$((10#${patch} + 1))
 fi
 
 new_tag="v${major}.${minor}.${patch}"
