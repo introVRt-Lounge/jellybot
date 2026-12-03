@@ -191,7 +191,7 @@ if (webApiHandle) {
     JSON.stringify({
       event: "web_api.enabled",
       siteOrigin: config.webApiSiteOrigin,
-      oauthRedirectUri: config.webApiOAuthRedirectUri,
+      oauthConfigured: Boolean(config.discordClientSecret && config.discordGuildId),
     }),
   );
 }
