@@ -44,7 +44,7 @@ describe("planQuoteClip", () => {
     expect(planned.plan.cueStartSeconds).toBe(30);
   });
 
-  test("rejects a negative lead-in that skips past the quote", () => {
+  test("allows a negative lead-in that starts after the quote cue (#232)", () => {
     const planned = planQuoteClip({
       match: baseMatch,
       paddingRaw: "-10",
@@ -53,7 +53,11 @@ describe("planQuoteClip", () => {
       defaultPaddingSeconds: 2,
     });
 
-    expect(planned.ok).toBe(false);
+    expect(planned.ok).toBe(true);
+    if (!planned.ok) return;
+    // cue 30s–34.576s; padding -10 → start at 40s (past the spoken line).
+    expect(planned.plan.startSeconds).toBe(40);
+    expect(planned.plan.durationSeconds).toBe(15);
   });
 
   test("rejects clips longer than max", () => {

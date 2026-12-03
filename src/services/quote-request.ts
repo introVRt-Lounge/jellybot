@@ -68,14 +68,9 @@ export function planQuoteClip(input: QuoteClipInput): QuoteClipResult {
 
   const cueStartSeconds = input.match.startMs / 1000;
   const cueEndSeconds = input.match.endMs / 1000;
+  // Negative padding may start at/after the cue end (#232) — operator may want
+  // the aftermath only; runtime clamps below still apply.
   let startSeconds = Math.max(0, cueStartSeconds - paddingSeconds);
-
-  if (startSeconds >= cueEndSeconds) {
-    return {
-      ok: false,
-      message: "That lead-in skips past the quote. Use a smaller negative padding.",
-    };
-  }
 
   if (input.match.runtimeTicks) {
     const runtimeSeconds = input.match.runtimeTicks / 10_000_000;
