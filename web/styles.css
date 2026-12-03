@@ -397,6 +397,35 @@ textarea:focus {
   transform: translateY(-1px);
 }
 
+.trim-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.check-row input {
+  width: auto;
+}
+
+#preview-video {
+  width: 100%;
+  border-radius: 0.75rem;
+  background: #000;
+  border: 1px solid rgba(243, 235, 224, 0.08);
+}
+
 .members-banner {
   display: flex;
   flex-wrap: wrap;

@@ -28,10 +28,11 @@
 
     <main class="section stack">
       <p class="hero-kicker">Member tools</p>
-      <h1>Try-it concourse</h1>
+      <h1>Clip studio</h1>
       <p class="section-lead">
-        Sign in with Discord. Access is limited to introVRt Lounge members. Previews are rate-limited and watermarked
-        like Discord clips.
+        Same quote pipeline as Discord <code>/quote</code>: search a line, trim duration and padding, optional
+        subtitle burn-in, then preview the MP4. Guild members only. Rate-limited and watermarked. Posting to a
+        channel still happens in Discord.
       </p>
 
       <div id="auth-panel" class="panel stack">
@@ -43,19 +44,55 @@
         <p id="auth-error" class="muted" hidden></p>
       </div>
 
-      <div id="try-panel" class="panel stack" hidden>
-        <label for="quote-q">Search a quote</label>
-        <input id="quote-q" type="search" placeholder="e.g. are they heavy" autocomplete="off" />
-        <ul id="quote-results" class="results"></ul>
-        <div id="preview-box" class="stack" hidden>
+      <div id="try-panel" class="stack" hidden>
+        <section class="panel stack">
+          <h2>1. Find the line</h2>
+          <label for="quote-q">Search a quote</label>
+          <input id="quote-q" type="search" placeholder="e.g. are they heavy" autocomplete="off" />
+          <ul id="quote-results" class="results"></ul>
+          <p id="selected-cue" class="muted" hidden></p>
+        </section>
+
+        <section id="trim-panel" class="panel stack" hidden>
+          <h2>2. Shape the clip</h2>
+          <p class="muted">
+            Matches Discord Try again: duration from the padded start, padding is lead-in before the cue (negative
+            starts later).
+          </p>
+          <div class="trim-grid">
+            <div class="stack">
+              <label for="clip-duration">Duration</label>
+              <input id="clip-duration" type="text" inputmode="text" value="15s" placeholder="15s" />
+            </div>
+            <div class="stack">
+              <label for="clip-padding">Padding</label>
+              <input id="clip-padding" type="text" inputmode="text" value="2s" placeholder="2s" />
+            </div>
+          </div>
+          <label class="check-row" for="clip-subtitles">
+            <input id="clip-subtitles" type="checkbox" />
+            Burn subtitles into the video
+          </label>
+          <div class="cta-row">
+            <button class="button" id="render-btn" type="button">Render preview</button>
+            <button class="button secondary" id="rerender-btn" type="button" hidden>Re-render</button>
+          </div>
+        </section>
+
+        <section id="preview-box" class="panel stack" hidden>
+          <h2>3. Preview</h2>
           <p id="preview-meta" class="muted"></p>
-          <video id="preview-video" controls playsinline style="width: 100%; border-radius: 12px"></video>
-        </div>
+          <p id="preview-plan" class="muted"></p>
+          <video id="preview-video" controls playsinline></video>
+          <div class="cta-row">
+            <a class="button secondary" id="download-btn" href="#" download hidden>Download MP4</a>
+          </div>
+        </section>
       </div>
     </main>
 
     <footer class="site-footer">
-      <div class="section-inner">Jellybot · introVRt Lounge member try-it</div>
+      <div class="section-inner">Jellybot · introVRt Lounge clip studio</div>
     </footer>
 
     <script src="./app.js" type="module"></script>

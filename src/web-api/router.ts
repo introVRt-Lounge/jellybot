@@ -18,6 +18,7 @@ import {
   fetchCurrentGuildMember,
 } from "./discord-oauth.ts";
 import { OAuthStateStore } from "./oauth-state.ts";
+import { parseWebQuotePreviewBody, webQuotePreviewJson } from "./preview-request.ts";
 import { WebPreviewStore } from "./preview-store.ts";
 import { SlidingWindowRateLimiter } from "./rate-limit.ts";
 import {
@@ -189,12 +190,8 @@ export function createWebApiRouter(deps: WebApiDeps) {
         if (!limited.ok) {
           return cors(rateLimited(limited.retryAfterSeconds), request, deps.config);
         }
-        const body = (await request.json().catch(() => null)) as {
-          matchToken?: string;
-          duration?: string;
-          padding?: string;
-        } | null;
-        const token = parseQuoteMatchToken(body?.matchToken ?? "");
+        const body = parseWebQuotePreviewBody(await request.json().catch(() => null));
+        const token = parseQuoteMatchToken(body.matchToken ?? "");
         if (!token) {
           return cors(jsonError(400, "Invalid match token"), request, deps.config);
         }
@@ -210,8 +207,8 @@ export function createWebApiRouter(deps: WebApiDeps) {
         }
         const planned = planQuoteClip({
           match,
-          durationRaw: body?.duration ?? null,
-          paddingRaw: body?.padding ?? null,
+          durationRaw: body.duration,
+          paddingRaw: body.padding,
           maxClipSeconds: Math.min(deps.config.maxClipSeconds, 30),
           defaultClipSeconds: Math.min(deps.config.subtitleDefaultClipSeconds, 15),
           defaultPaddingSeconds: deps.config.subtitleQuotePaddingSeconds,
@@ -242,7 +239,7 @@ export function createWebApiRouter(deps: WebApiDeps) {
           outputPath: artifact.outputPath,
           maxClipMb: Math.min(deps.config.maxClipMb, deps.config.webApiMaxPreviewMb),
           preferredAudioLanguages: deps.config.audioLanguages,
-          burnInSubtitles: false,
+          burnInSubtitles: body.burnInSubtitles,
           preferredSubtitleLanguages: deps.config.subtitleLanguages,
           tempId: `web-${session.member.userId}`,
           watermarkPath: deps.config.watermarkPath,
@@ -259,13 +256,7 @@ export function createWebApiRouter(deps: WebApiDeps) {
           cueStartSeconds: planned.plan.cueStartSeconds,
         });
         return cors(
-          Response.json({
-            previewId: preview.id,
-            label: preview.label,
-            quoteText: preview.quoteText,
-            cueStartSeconds: preview.cueStartSeconds,
-            downloadPath: `/api/v1/quotes/preview/${preview.id}`,
-          }),
+          Response.json(webQuotePreviewJson(preview, planned.plan)),
           request,
           deps.config,
         );

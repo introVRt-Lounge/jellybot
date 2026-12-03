@@ -34,7 +34,7 @@ Traefik: see `deploy/prod/docker-compose.host.example.yml` labels for
 | POST | `/api/v1/auth/logout` | session | Clears cookie |
 | GET | `/api/v1/auth/me` | session | `{ userId, username }` |
 | GET | `/api/v1/quotes/suggest?q=` | session | Rate-limited suggest |
-| POST | `/api/v1/quotes/preview` | session | Renders MP4 preview |
+| POST | `/api/v1/quotes/preview` | session | Renders MP4 preview. Body: `matchToken`, optional `duration`, `padding`, `subtitles` (bool). Response includes plan timing (`startSeconds`, `durationSeconds`, `paddingSeconds`) plus `downloadPath`. |
 | GET | `/api/v1/quotes/preview/:id` | session | Downloads preview bytes |
 | POST | `/api/v1/dmca/report` | no | Rate-limited ntfy notify |
 
