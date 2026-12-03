@@ -1,4 +1,19 @@
 /*
-  # Keep Pages HTML scripts executable; Rocket Loader rewrites type="module".
-  # (Script tags also set data-cfasync="false".)
   X-Content-Type-Options: nosniff
+
+# HTML + extensionless app shell: never sticky-cache (Rocket Loader / module deploys).
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/app
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# JS/CSS: short TTL so try-it picks up module fixes without a 4h CF hang.
+/*.js
+  Cache-Control: public, max-age=60, must-revalidate
+
+/*.css
+  Cache-Control: public, max-age=60, must-revalidate

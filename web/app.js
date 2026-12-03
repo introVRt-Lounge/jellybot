@@ -189,6 +189,12 @@ async function renderSelected() {
     downloadBtn.download = `${(payload.label || "jellybot-clip").replace(/[^\w.-]+/g, "_")}.mp4`;
     downloadBtn.hidden = false;
     rerenderBtn.hidden = false;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    previewMeta.textContent =
+      /failed to fetch|networkerror|load failed/i.test(message)
+        ? "Preview request failed (network or session). Sign in again, then re-render."
+        : `Preview failed: ${message}`;
   } finally {
     renderBtn.disabled = false;
     rerenderBtn.disabled = false;
