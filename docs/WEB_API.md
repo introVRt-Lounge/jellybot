@@ -8,15 +8,22 @@ In prod `.env`:
 
 ```bash
 WEB_API_ENABLED=1
-DISCORD_CLIENT_SECRET=...          # Discord app OAuth2 secret
-DISCORD_GUILD_ID=1103814778616557638
+DISCORD_CLIENT_SECRET=...          # Discord app OAuth2 secret (jellybot app)
+# Membership gate for try-it (IntroVRt Lounge). Keep DISCORD_GUILD_ID for
+# command sync primary (often Bottitesto) separate via WEB_API_GUILD_ID.
+WEB_API_GUILD_ID=1103814778616557638
 WEB_API_SITE_ORIGIN=https://jellybot.introvrtlounge.com
 WEB_API_OAUTH_REDIRECT_URI=https://api.jellybot.introvrtlounge.com/api/v1/auth/callback
 WEB_API_COOKIE_DOMAIN=.introvrtlounge.com
 WEB_API_CORS_ORIGINS=https://jellybot.introvrtlounge.com
 ```
 
-Register the redirect URI on the Discord application OAuth2 settings. Scopes used: `identify`, `guilds.members.read`.
+Register the redirect URI on the **jellybot** Discord application OAuth2 settings
+(wardrobe Discord OAuth is the reference pattern; do not reuse that client).
+Scopes used: `identify`, `guilds.members.read`.
+
+Traefik: see `deploy/prod/docker-compose.host.example.yml` labels for
+`api.jellybot.introvrtlounge.com` → container `:8080` (`/api/v1` + `/healthz` only).
 
 ## Routes
 
