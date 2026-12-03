@@ -334,11 +334,7 @@ async function handleLogin(
   }
   const state = randomBytes(16).toString("hex");
   const returnTo = url.searchParams.get("return_to") ?? "/app";
-  const returnPath = isAllowedReturnTo(returnTo, config)
-    ? returnTo.startsWith("http")
-      ? new URL(returnTo).pathname
-      : returnTo
-    : "/app";
+  const returnPath = normalizeReturnPath(returnTo, config);
   oauthStates.put(state, returnPath);
   const authorize = buildDiscordAuthorizeUrl({
     clientId: config.discordClientId,
@@ -407,13 +403,22 @@ async function handleCallback(
 }
 
 function isAllowedReturnTo(value: string, config: WebApiRouterConfig): boolean {
-  if (value.startsWith("/") && !value.startsWith("//")) return true;
   try {
-    const parsed = new URL(value);
-    return parsed.origin === config.webApiSiteOrigin;
+    const resolved = value.startsWith("/")
+      ? new URL(value, config.webApiSiteOrigin)
+      : new URL(value);
+    return resolved.origin === config.webApiSiteOrigin;
   } catch {
     return false;
   }
+}
+
+export function normalizeReturnPath(value: string, config: WebApiRouterConfig): string {
+  if (!isAllowedReturnTo(value, config)) return "/app";
+  const resolved = value.startsWith("/")
+    ? new URL(value, config.webApiSiteOrigin)
+    : new URL(value);
+  return `${resolved.pathname}${resolved.search}${resolved.hash}` || "/app";
 }
 
 function cors(response: Response, request: Request, config: WebApiRouterConfig): Response {

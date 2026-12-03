@@ -60,21 +60,25 @@ logoutBtn.addEventListener("click", async () => {
 });
 
 let debounceTimer = null;
+let searchGeneration = 0;
 quoteInput.addEventListener("input", () => {
   clearTimeout(debounceTimer);
   debounceTimer = setTimeout(() => void searchQuotes(quoteInput.value.trim()), 250);
 });
 
 async function searchQuotes(query) {
+  const generation = ++searchGeneration;
   resultsList.innerHTML = "";
   previewBox.hidden = true;
   if (query.length < 2) return;
   const response = await api(`/api/v1/quotes/suggest?q=${encodeURIComponent(query)}`);
+  if (generation !== searchGeneration) return;
   if (!response.ok) {
     resultsList.innerHTML = `<li class="muted">Search failed (${response.status})</li>`;
     return;
   }
   const payload = await response.json();
+  if (generation !== searchGeneration) return;
   for (const row of payload.results || []) {
     const li = document.createElement("li");
     const button = document.createElement("button");
