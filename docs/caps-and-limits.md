@@ -84,7 +84,7 @@ Jellybot does not replace Bazarr; it indexes what Jellyfin exposes. The native O
 
 | Setting | Default | Effect |
 |---------|---------|--------|
-| `MAX_CLIP_SECONDS` | **180** | Maximum clip duration |
+| `MAX_CLIP_SECONDS` | **240** | Maximum clip duration |
 | `MAX_CLIP_MB` | **9** | Reject render above this size |
 | `SUBTITLE_DEFAULT_CLIP_SECONDS` | **15** | `/quote` clip length |
 | `SUBTITLE_QUOTE_PADDING_SECONDS` | **2** | Seconds before matched quote |

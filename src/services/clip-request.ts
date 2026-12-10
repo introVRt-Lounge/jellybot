@@ -24,7 +24,7 @@ export type ClipRequestResult =
   | { ok: true; plan: ClipPlan }
   | { ok: false; message: string };
 
-const DEFAULT_MAX_CLIP_SECONDS = 180;
+const DEFAULT_MAX_CLIP_SECONDS = 240;
 const DEFAULT_MIN_CLIP_SECONDS = 1;
 
 export function planClipRequest(input: ClipRequestInput): ClipRequestResult {

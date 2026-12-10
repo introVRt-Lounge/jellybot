@@ -55,7 +55,7 @@ Optional:
 - `JELLYFIN_URL` (default `http://127.0.0.1:8096`)
 - `DISCORD_GUILD_ID` - instant guild command sync during development
 - Clips render as **480p H.264** with AAC audio. Discord's inline player does not reliably decode HEVC/x265 (audio plays, video freezes).
-- `MAX_CLIP_SECONDS` (default `180`)
+- `MAX_CLIP_SECONDS` (default `240`)
 - `MAX_CLIP_MB` (default `9`, capped by Discord's per-server `attachment_size_limit`; bots default to **10 MB** on non-boosted servers)
 - `HEALTH_PORT` (default `8080`)
 - `APP_VERSION` - shown on `/healthz`
