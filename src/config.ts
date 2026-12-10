@@ -120,7 +120,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     jellyfinMoviesLibraryId: requireEnv(env, "JELLYFIN_MOVIES_LIBRARY_ID"),
     jellyfinTvLibraryId: requireEnv(env, "JELLYFIN_TV_LIBRARY_ID"),
     maxClipSeconds: Number(env.MAX_CLIP_SECONDS ?? 240),
-    maxClipMb: Number(env.MAX_CLIP_MB ?? 9),
+    maxClipMb: Number(env.MAX_CLIP_MB ?? 25),
     healthPort: Number(env.HEALTH_PORT ?? 8080),
     appVersion: env.APP_VERSION?.trim() || "dev",
     clipTempDir: env.JELLYBOT_CLIP_DIR?.trim() || "/var/lib/jellybot/clips",
