@@ -209,7 +209,7 @@ export function createWebApiRouter(deps: WebApiDeps) {
           match,
           durationRaw: body.duration,
           paddingRaw: body.padding,
-          maxClipSeconds: Math.min(deps.config.maxClipSeconds, 30),
+          maxClipSeconds: deps.config.maxClipSeconds,
           defaultClipSeconds: Math.min(deps.config.subtitleDefaultClipSeconds, 15),
           defaultPaddingSeconds: deps.config.subtitleQuotePaddingSeconds,
         });

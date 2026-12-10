@@ -71,4 +71,16 @@ describe("planQuoteClip", () => {
 
     expect(planned.ok).toBe(false);
   });
+
+  test("allows 240s quote clips when max is 240 (#259)", () => {
+    const planned = planQuoteClip({
+      match: baseMatch,
+      durationRaw: "240",
+      maxClipSeconds: 240,
+      defaultClipSeconds: 15,
+      defaultPaddingSeconds: 2,
+    });
+    expect(planned.ok).toBe(true);
+    if (planned.ok) expect(planned.plan.durationSeconds).toBe(240);
+  });
 });

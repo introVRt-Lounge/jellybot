@@ -94,4 +94,23 @@ describe("planClipRequest", () => {
       expect(result.plan.endSeconds).toBe(90);
     }
   });
+
+  test("allows clips up to the default 240s cap (#259)", () => {
+    const ok = planClipRequest({
+      kind: "movie",
+      itemId: ITEM_ID,
+      startRaw: "0",
+      durationRaw: "240",
+    });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect(ok.plan.durationSeconds).toBe(240);
+
+    const tooLong = planClipRequest({
+      kind: "movie",
+      itemId: ITEM_ID,
+      startRaw: "0",
+      durationRaw: "241",
+    });
+    expect(tooLong.ok).toBe(false);
+  });
 });
