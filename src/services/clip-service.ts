@@ -177,7 +177,7 @@ export async function renderClip(params: {
       await cleanup(params.outputPath);
       return {
         ok: false,
-        message: `Clip is ${sizeMb.toFixed(1)} MB, above the ${params.maxClipMb} MB Discord limit. Try a shorter clip.`,
+        message: `Clip is ${sizeMb.toFixed(1)} MB, above the ${params.maxClipMb} MB size limit. Try a shorter clip.`,
       };
     }
 

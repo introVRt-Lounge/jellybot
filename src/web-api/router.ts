@@ -237,7 +237,7 @@ export function createWebApiRouter(deps: WebApiDeps) {
           item: validated.item,
           plan: planned.plan,
           outputPath: artifact.outputPath,
-          maxClipMb: Math.min(deps.config.maxClipMb, deps.config.webApiMaxPreviewMb),
+          maxClipMb: deps.config.webApiMaxPreviewMb,
           preferredAudioLanguages: deps.config.audioLanguages,
           burnInSubtitles: body.burnInSubtitles,
           preferredSubtitleLanguages: deps.config.subtitleLanguages,

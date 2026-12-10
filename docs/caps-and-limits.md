@@ -77,7 +77,7 @@ Jellybot does not replace Bazarr; it indexes what Jellyfin exposes. The native O
 | Autocomplete results | **25 choices** | Per Discord API |
 | `/quote` match typing | **≥ 3 characters** | Before autocomplete search runs |
 | `/clip` media typing | **≥ 2 characters** | Before Jellyfin search runs |
-| Bot upload (typical non-boosted) | **~10 MB** | `MAX_CLIP_MB` defaults to **9** for headroom |
+| Bot upload (typical non-boosted) | **~10 MB** | Upload still clamps to the guild attachment limit |
 | Bot permissions required | Send Messages, Attach Files | In target channels |
 
 ### Jellybot env defaults
@@ -85,7 +85,7 @@ Jellybot does not replace Bazarr; it indexes what Jellyfin exposes. The native O
 | Setting | Default | Effect |
 |---------|---------|--------|
 | `MAX_CLIP_SECONDS` | **240** | Maximum clip duration |
-| `MAX_CLIP_MB` | **9** | Reject render above this size |
+| `MAX_CLIP_MB` | **25** | Reject render above this size (then Discord guild limit still applies) |
 | `SUBTITLE_DEFAULT_CLIP_SECONDS` | **15** | `/quote` clip length |
 | `SUBTITLE_QUOTE_PADDING_SECONDS` | **2** | Seconds before matched quote |
 | `SUBTITLE_INDEX_CONCURRENCY` | **4** | Parallel Jellyfin fetches during indexing |
