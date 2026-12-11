@@ -24,10 +24,30 @@ describe("wrapDiscordSpoiler", () => {
 });
 
 describe("formatPublicQuotePostContent", () => {
-  test("spoilers quote lines and leaves Requested by outside", () => {
+  const previewLines = ["> Fuzzy Wuzzy was a woman?", "-# **[Movie] See No Evil (1989)** @ 26:21"];
+  const requesterUserId = "563807698223890442";
+
+  test("leaves quote lines visible by default (#263)", () => {
     const content = formatPublicQuotePostContent({
-      previewLines: ["> Fuzzy Wuzzy was a woman?", "-# **[Movie] See No Evil (1989)** @ 26:21"],
-      requesterUserId: "563807698223890442",
+      previewLines,
+      requesterUserId,
+    });
+
+    expect(content).toBe(
+      [
+        "> Fuzzy Wuzzy was a woman?",
+        "-# **[Movie] See No Evil (1989)** @ 26:21",
+        "-# Requested by <@563807698223890442>",
+      ].join("\n"),
+    );
+    expect(content).not.toContain("||");
+  });
+
+  test("spoilers quote lines only when requested and leaves Requested by outside", () => {
+    const content = formatPublicQuotePostContent({
+      previewLines,
+      requesterUserId,
+      asSpoiler: true,
     });
 
     expect(content).toBe(

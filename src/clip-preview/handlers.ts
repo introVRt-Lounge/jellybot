@@ -165,17 +165,16 @@ export async function handleClipPreviewButton(
       const attachment = new AttachmentBuilder(claimed.outputPath, {
         name: claimed.attachmentName,
       });
-      if (claimed.command === "quote") {
+      const postAsSpoiler = claimed.postAsSpoiler === true;
+      if (postAsSpoiler) {
         attachment.setSpoiler(true);
       }
 
-      const publicContent =
-        claimed.command === "quote"
-          ? formatPublicQuotePostContent({
-              previewLines: claimed.previewLines,
-              requesterUserId: claimed.ownerUserId,
-            })
-          : [...claimed.previewLines, `-# Requested by <@${claimed.ownerUserId}>`].join("\n");
+      const publicContent = formatPublicQuotePostContent({
+        previewLines: claimed.previewLines,
+        requesterUserId: claimed.ownerUserId,
+        asSpoiler: postAsSpoiler,
+      });
 
       await (channel as TextChannel).send({
         content: publicContent,
@@ -418,6 +417,7 @@ export async function handleClipPreviewModal(
     previewLines,
     clipParams,
     quoteParams,
+    postAsSpoiler: session.postAsSpoiler,
     sessionId: session.id,
   });
 

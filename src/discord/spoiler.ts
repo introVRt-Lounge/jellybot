@@ -1,4 +1,4 @@
-/** Discord spoiler markdown helpers for public quote posts (#132). */
+/** Discord spoiler markdown helpers for public clip posts (#132, #263). */
 
 export function wrapDiscordSpoiler(text: string): string {
   if (!text.trim()) return text;
@@ -12,7 +12,9 @@ export function wrapDiscordSpoiler(text: string): string {
 export function formatPublicQuotePostContent(options: {
   previewLines: string[];
   requesterUserId: string;
+  asSpoiler?: boolean;
 }): string {
-  const spoiled = wrapDiscordSpoiler(options.previewLines.join("\n"));
-  return [spoiled, `-# Requested by <@${options.requesterUserId}>`].join("\n");
+  const body = options.previewLines.join("\n");
+  const visible = options.asSpoiler ? wrapDiscordSpoiler(body) : body;
+  return [visible, `-# Requested by <@${options.requesterUserId}>`].join("\n");
 }

@@ -112,9 +112,9 @@ describe("renderAndPostFulfillmentClip", () => {
     expect(payload.content).toContain("<@user-1>");
     expect(payload.content).toContain("your wish is granted");
     expect(payload.content).toContain("I am a leaf");
-    // Issue #132: cue + title stay behind spoiler markers until clicked.
-    expect(payload.content).toContain("||> I am a leaf");
-    expect(payload.content).toMatch(/\|\|$/m);
+    // Issue #263: spoilers are opt-in, so fulfillment stays visible by default.
+    expect(payload.content).toContain("> I am a leaf");
+    expect(payload.content).not.toContain("||");
     // Issue #144: title + "want a different range" must render as Discord subtext (small text).
     expect(payload.content).toMatch(/^-# .*Serenity.*@.*want a different range/m);
     expect(payload.files).toHaveLength(1);

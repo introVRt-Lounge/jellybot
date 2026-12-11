@@ -11,7 +11,13 @@ describe("quote command contract", () => {
 
   test("declares match before from (Discord requires required options first)", () => {
     const names = json.options?.map((option) => option.name);
-    expect(names).toEqual(["match", "from", "duration", "padding", "subtitles"]);
+    expect(names).toEqual(["match", "from", "duration", "padding", "subtitles", "spoilers"]);
+  });
+
+  test("declares optional spoilers boolean defaulting off (#263)", () => {
+    const spoilers = json.options?.find((option) => option.name === "spoilers");
+    expect(spoilers?.required).toBe(false);
+    expect(spoilers?.type).toBe(5);
   });
 
   test("match is required; from is optional with autocomplete (issue #202)", () => {

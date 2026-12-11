@@ -10,7 +10,13 @@ describe("clip command contract", () => {
 
   test("declares kind, media, start, end, duration, subtitles options", () => {
     const names = json.options?.map((option) => option.name);
-    expect(names).toEqual(["kind", "media", "start", "end", "duration", "subtitles"]);
+    expect(names).toEqual(["kind", "media", "start", "end", "duration", "subtitles", "spoilers"]);
+  });
+
+  test("declares optional spoilers boolean defaulting off (#263)", () => {
+    const spoilers = json.options?.find((option) => option.name === "spoilers");
+    expect(spoilers?.required).toBe(false);
+    expect(spoilers?.type).toBe(5);
   });
 
   test("uses autocomplete instead of static choices for discord validation compatibility", () => {
