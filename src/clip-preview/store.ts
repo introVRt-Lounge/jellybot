@@ -30,6 +30,7 @@ export type ClipPreviewSession = {
   previewLines: string[];
   clipParams?: ClipPreviewClipParams;
   quoteParams?: ClipPreviewQuoteParams;
+  postAsSpoiler?: boolean;
   createdAt: number;
 };
 

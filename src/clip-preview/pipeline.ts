@@ -45,6 +45,7 @@ export type DeliverClipPreviewInput = {
   plan: ClipPlan;
   previewLines: string[];
   burnInSubtitles: boolean;
+  postAsSpoiler?: boolean;
   clipParams?: ClipPreviewClipParams;
   quoteParams?: ClipPreviewQuoteParams;
 };
@@ -93,6 +94,7 @@ export async function deliverClipPreview(input: DeliverClipPreviewInput): Promis
     previewLines: input.previewLines,
     clipParams: input.clipParams,
     quoteParams: input.quoteParams,
+    postAsSpoiler: input.postAsSpoiler,
   });
 
   console.info(
@@ -114,6 +116,7 @@ export async function showClipPreview(params: {
   previewLines: string[];
   clipParams?: ClipPreviewClipParams;
   quoteParams?: ClipPreviewQuoteParams;
+  postAsSpoiler?: boolean;
   sessionId?: string;
 }): Promise<string> {
   const sessionId = params.sessionId ?? randomUUID();
@@ -136,6 +139,7 @@ export async function showClipPreview(params: {
       previewLines: params.previewLines,
       clipParams: params.clipParams,
       quoteParams: params.quoteParams,
+      postAsSpoiler: params.postAsSpoiler === true,
     });
   } else {
     clipPreviewStore.updateArtifact(sessionId, {
@@ -146,6 +150,7 @@ export async function showClipPreview(params: {
     });
     if (params.clipParams) existing.clipParams = params.clipParams;
     if (params.quoteParams) existing.quoteParams = params.quoteParams;
+    if (params.postAsSpoiler !== undefined) existing.postAsSpoiler = params.postAsSpoiler === true;
   }
 
   const attachment = new AttachmentBuilder(params.artifact.outputPath, {

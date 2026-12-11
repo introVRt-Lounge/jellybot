@@ -60,6 +60,12 @@ export const clipCommand = new SlashCommandBuilder()
       .setName("subtitles")
       .setDescription("Burn subtitles into the clip video")
       .setRequired(false),
+  )
+  .addBooleanOption((option) =>
+    option
+      .setName("spoilers")
+      .setDescription("Hide the posted clip behind Discord spoilers")
+      .setRequired(false),
   );
 
 export async function handleClipAutocomplete(
@@ -168,6 +174,7 @@ export async function handleClipCommand(
   const kind = interaction.options.getString("kind", true) as MediaKind;
   const itemId = interaction.options.getString("media", true);
   const burnInSubtitles = interaction.options.getBoolean("subtitles") ?? false;
+  const postAsSpoiler = interaction.options.getBoolean("spoilers") ?? false;
 
   const planned = planClipRequest({
     kind,
@@ -221,6 +228,7 @@ export async function handleClipCommand(
       `-# **${label}** | ${formatTimestamp(planned.plan.startSeconds)} -> ${formatTimestamp(planned.plan.endSeconds)} (${Math.round(planned.plan.durationSeconds)}s)`,
     ],
     burnInSubtitles,
+    postAsSpoiler,
     clipParams: {
       kind,
       itemId,

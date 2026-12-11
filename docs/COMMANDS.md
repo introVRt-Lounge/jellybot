@@ -14,6 +14,7 @@ Create a Jellyfin clip, preview it privately, then post it to the current channe
 | `end` | One of end/duration | String | Absolute end timestamp |
 | `duration` | One of end/duration | String | Length from `start` |
 | `subtitles` | No | Boolean | When `true`, burns the preferred Jellyfin subtitle track into the clip video |
+| `spoilers` | No | Boolean | When `true`, wraps the public post and marks the MP4 as a Discord spoiler. Default is visible. |
 
 `start` is optional in the Discord command schema so autocomplete on `media` works while later options are still empty. The bot rejects the command if `start` is missing.
 
@@ -23,6 +24,7 @@ Create a Jellyfin clip, preview it privately, then post it to the current channe
 /clip kind:Movie media:The Matrix start:1:23:45 duration:30
 /clip kind:TV episode media:Breaking Bad s05e14 start:90 end:2:30 subtitles:True
 /clip kind:TV episode media:Spitting Image s03e03 start:1:00 duration:15s
+/clip kind:Movie media:The Matrix start:1:23:45 duration:30 spoilers:True
 ```
 
 ### Failure cases
@@ -67,7 +69,7 @@ The bot needs Send Messages and Attach Files in the target channel.
 
 ## `/quote`
 
-Search indexed subtitles and clip the scene around a matched quote. Uses the same ephemeral preview flow as `/clip` (**Post**, **Cancel**, **Try again** with `duration` and `padding`). Public **Post** wraps the cue + title/timestamp in Discord spoiler tags (and marks the MP4 as a spoiler) so channel scrollers are not spoiled before they click (#132).
+Search indexed subtitles and clip the scene around a matched quote. Uses the same ephemeral preview flow as `/clip` (**Post**, **Cancel**, **Try again** with `duration` and `padding`). Public **Post** shows the cue, title, and playable MP4 immediately. Set `spoilers:True` to wrap that text and mark the MP4 as a Discord spoiler (#263).
 
 ### Options
 
@@ -78,6 +80,7 @@ Search indexed subtitles and clip the scene around a matched quote. Uses the sam
 | `duration` | No | String | Clip length from the quote (default `15s`) |
 | `padding` | No | String | Lead-in before the quote in seconds (default `2`). Negative values start later (`padding:-1.5`). Aggressive negatives may start after the spoken line — that is allowed. |
 | `subtitles` | No | Boolean | When `true`, burns the preferred Jellyfin subtitle track into the clip video |
+| `spoilers` | No | Boolean | When `true`, wraps the public post and marks the MP4 as a Discord spoiler. Default is visible. |
 
 The subtitle index must exist first. Run `make index-subtitles` on the host/container before expecting matches.
 
@@ -91,6 +94,7 @@ When `from` is set, match autocomplete and FTS only return cues from that title.
 /quote match:love finds its way
 /quote match:does love happen duration:20 padding:3 subtitles:True
 /quote match:does love happen padding:-1.5
+/quote match:does love happen spoilers:True
 ```
 
 ### Failure cases

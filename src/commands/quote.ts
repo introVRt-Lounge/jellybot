@@ -99,6 +99,12 @@ export const quoteCommand = new SlashCommandBuilder()
       .setName("subtitles")
       .setDescription("Burn subtitles into the clip video")
       .setRequired(false),
+  )
+  .addBooleanOption((option) =>
+    option
+      .setName("spoilers")
+      .setDescription("Hide the posted clip and quote behind Discord spoilers")
+      .setRequired(false),
   );
 
 async function safeAutocompleteRespond(
@@ -501,6 +507,7 @@ export async function handleQuoteCommand(
   const durationRaw = interaction.options.getString("duration");
   const paddingRaw = interaction.options.getString("padding");
   const burnInSubtitles = interaction.options.getBoolean("subtitles") ?? false;
+  const postAsSpoiler = interaction.options.getBoolean("spoilers") ?? false;
 
   if (matchRaw === QUOTE_REQUEST_AUTOCOMPLETE_TOKEN) {
     // The deferred reply is already ephemeral, so editReply with the select
@@ -635,6 +642,7 @@ export async function handleQuoteCommand(
       `-# **${label}** @ ${formatTimestamp(planned.plan.cueStartSeconds)}`,
     ],
     burnInSubtitles,
+    postAsSpoiler,
     quoteParams: {
       matchRaw,
       durationRaw,
