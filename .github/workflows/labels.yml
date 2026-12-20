@@ -22,4 +22,6 @@ jobs:
         env:
           GITHUB_ACCESS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          npx --yes @endbug/github-label-sync@4.0.0 --allow-added-labels --labels .github/labels.yml --access-token "$GITHUB_ACCESS_TOKEN" "$GITHUB_REPOSITORY"
+          # Run npx outside the checkout so package.json overrides cannot break the CLI install.
+          cd "$RUNNER_TEMP"
+          npx --yes @endbug/github-label-sync@4.0.0 --allow-added-labels --labels "$GITHUB_WORKSPACE/.github/labels.yml" --access-token "$GITHUB_ACCESS_TOKEN" "$GITHUB_REPOSITORY"
